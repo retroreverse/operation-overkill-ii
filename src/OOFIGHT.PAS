@@ -7,9 +7,9 @@ unit OOFIGHT;
 interface
 uses oocrt,dos,OOGLOBAL;
 var
- PlayerWield:array[1..3] of integer;
- EnemyWield:array[1..3] of integer;
- MeleeDamage:integer;
+ PlayerWield:array[1..3] of integer; { Player wield }
+ EnemyWield:array[1..3] of integer; { Enemy wield }
+ MeleeDamage:integer;             { Melee damage }
 procedure HandleCombatChoice(Ok:boolean);
 procedure RunMeleeCombat;
 procedure OfferSurrender(Flag:boolean; var Num:byte);
@@ -33,8 +33,8 @@ procedure DrawEnemyWeapon; forward;
 procedure RunCombatRound; forward;
 { CheckCombatTime - Check combat time }
 procedure CheckCombatTime;
-var tm:TClock;
- fillA:array[1..12] of byte;
+var tm:TClock;                    { Tm }
+ fillA:array[1..12] of byte;      { Preserve data segment spacing }
  I:integer;
 begin
  GetTime(tm.h,tm.m,tm.s,tm.s100);
@@ -107,7 +107,7 @@ begin
 end;
 { GrantCombatSpoils - Grant combat spoils }
 procedure GrantCombatSpoils(Flag:boolean);
-var Amt:longint;
+var Amt:longint;                  { Amount under consideration }
 begin
  if not IsMonsterFight then begin
   if not Flag then begin
@@ -170,12 +170,12 @@ begin
 end;
 { TryEnemyFlee - Try enemy flee }
 procedure TryEnemyFlee(var Flag:boolean);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:byte;
  K:byte;
- Idx:integer;
- Amt:longint;
+ Idx:integer;                     { Selected entry number }
+ Amt:longint;                     { Amount under consideration }
 begin
  if player2.f122[1]>=player.f122[1] then exit;
  if player2.f124 div 4<player2.f122[1] then exit;
@@ -317,7 +317,7 @@ end;
 { SwitchPlayerWeapon - Switch player weapon }
 procedure SwitchPlayerWeapon;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  repeat
@@ -369,7 +369,7 @@ begin
 end;
 { SwitchEnemyWeapon - Switch enemy weapon }
 procedure SwitchEnemyWeapon;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  if EnemyWield[2]=1 then begin
   if ((player2.f138[1]>=1) and (player2.f138[1]<=7)) or ((player2.f138[1]>=16) and (player2.f138[1]<=26)) then begin
@@ -425,12 +425,13 @@ end;
 { ResolveMeleeHit - Resolve melee hit }
 procedure ResolveMeleeHit(Ok:boolean; Valid:boolean);
 var I2:byte;
- NameStr:Str20;
+ NameStr:Str20;                   { Name text }
  S2:Str20;
  I3:integer;
  I4:byte;
- Done2:boolean;
- fill30:Tarray_1_4_of_byte;
+ Done2:boolean;                   { Done2 }
+ fill30:Tarray_1_4_of_byte;       { Preserve data segment spacing }
+ { Build the combat description for a hit. }
  procedure FormatHitDesc(Col:byte; Row:byte);
  begin
   case Col of
@@ -533,10 +534,10 @@ procedure ApplyCombatDamage(Flag:boolean; Num:byte);
 var I:integer;
  J:integer;
  K:integer;
- Idx:integer;
- Code:integer;
+ Idx:integer;                     { Selected entry number }
+ Code:integer;                    { Numeric result or status code }
  Tmp:integer;
- Slot:integer;
+ Slot:integer;                    { Result from round }
 begin
  K:=0;
  Idx:=0;
@@ -646,9 +647,9 @@ end;
 { PlayerMeleeTurn - Player melee turn }
 procedure PlayerMeleeTurn;
 var I:integer;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Delay(player.f67);
  if HasWeaponPower(false) then begin
@@ -711,9 +712,9 @@ end;
 { EnemyMeleeTurn - Enemy melee turn }
 procedure EnemyMeleeTurn;
 var I:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  TmpStr:Str80;
 begin
  Delay(player.f67);
@@ -888,7 +889,7 @@ begin
 end;
 { RunCombatRound - Run combat round }
 procedure RunCombatRound;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Found:=false;
  DrawPlayerWeapon;
@@ -938,11 +939,11 @@ begin
 end;
 { OfferSurrender - Offer surrender }
 procedure OfferSurrender(Flag:boolean; var Num:byte);
-var Ch:char;
- Amt:longint;
- Key:char;
+var Ch:char;                      { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
+ Key:char;                        { Key }
  I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  ShowCrystals;
  SendCRLF;
@@ -1130,14 +1131,15 @@ begin
 end;
 { HandleCombatChoice - Handle combat choice }
 procedure HandleCombatChoice(Ok:boolean);
-var Choice:char;
- Valid:boolean;
+var Choice:char;                  { Choice }
+ Valid:boolean;                   { Valid }
  I2:byte;
- NameStr:Str10;
- Done2:boolean;
+ NameStr:Str10;                   { Name text }
+ Done2:boolean;                   { Done2 }
  I3:byte;
  I4:byte;
  I5:integer;
+ { Resolve the player's attempt to escape combat. }
  function TryPlayerFlee(Col:byte; Row:byte):boolean;
  begin
   if (map[Col][Row]^<>#1) and ((map[Col][Row]^<>'c') and (map[Col][Row]^<>#16)) then TryPlayerFlee:=true
@@ -1433,9 +1435,9 @@ end;
 procedure RunMeleeCombat;
 var I:byte;
  J:byte;
- Ch:char;
- Key:char;
- Found:boolean;
+ Ch:char;                         { Input character or menu response }
+ Key:char;                        { Key }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  assign(f_desc,'DESC.DAT');
  reset(f_desc);

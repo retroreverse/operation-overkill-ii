@@ -37,8 +37,8 @@ begin
 end;
 { ChangeAccessCode - Change access code }
 procedure ChangeAccessCode;
-var Line:Str10;
- Ch:char;
+var Line:Str10;                   { Current line of text }
+ Ch:char;                         { Input character or menu response }
 begin
  SendCRLF;
  SendStr(AnsiColor(15)+'Requesting new Access Code?  é ');
@@ -57,8 +57,8 @@ begin
 end;
 { TerminateCharacter - Terminate character }
 procedure TerminateCharacter;
-var Line:string[70];
- Ch:char;
+var Line:string[70];              { Current line of text }
+ Ch:char;                         { Input character or menu response }
  I:integer;
 begin
  SendCRLF;
@@ -143,7 +143,7 @@ begin
 end;
 { SetCombatQuote - Set combat quote }
 procedure SetCombatQuote;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  ClearScreen;
  SendLn(AnsiColor(14)+'Your "quote" line is displayed during combat when other players are');
@@ -168,7 +168,7 @@ begin
 end;
 { AdjustSpecsMenu - Adjust specifications menu }
 procedure AdjustSpecsMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -279,8 +279,8 @@ begin
 end;
 { ShowLevelProgress - Show level progress }
 procedure ShowLevelProgress;
-var Amt:longint;
- Total:longint;
+var Amt:longint;                  { Amount under consideration }
+ Total:longint;                   { Running total }
  I:byte;
 begin
  I:=player.f85+1;
@@ -317,9 +317,9 @@ begin
 end;
 { VisitTrainer - Visit trainer }
 procedure VisitTrainer;
-var Ch:char;
- fill1:byte;
- fill2:Tarray_1_4_of_byte;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:Tarray_1_4_of_byte;        { Preserve data segment spacing }
 begin
  ClearScreen;
  SendLn(AnsiColor(11)+'As you enter the side-door from the Recruit Chambers, a skrawny little man');
@@ -415,7 +415,7 @@ begin
 end;
 { RecruitChambersMenu - Recruit chambers menu }
 procedure RecruitChambersMenu(var Ch:char);
-var Key:char;
+var Key:char;                     { Result from upcase }
 begin
  repeat
   TermLineFlags[5]:=0;

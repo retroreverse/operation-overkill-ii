@@ -11,10 +11,10 @@ const
   5,95000,45500,5,5,150,5,5,12750,7500,8600,155,75,85,250,350,95,825,500,175,2525,70,265,1200);
  handcost:array[0..26] of longint=(0,400,3000,5000,9000,15500,27000,45000,3500,7000,9700,14000,21500,29000,48000,75000,
   300,350,1000,2500,4000,6000,12000,13500,17000,20000,35000);
- armourcost:array[0..12] of longint=(0,4500,14000,29000,42500,84000,4700,16000,25000,34000,44000,63000,97000);
- suitcost:array[0..3] of longint=(0,4500,13500,48000);
- WrrSuitSellPrice:array[0..3] of longint=(0,3250,9800,35000);
- WrrAmmoCost:array[0..10] of longint=(0,400,850,1525,2800,3100,5800,9000,16500,95000,180000);
+ armourcost:array[0..12] of longint=(0,4500,14000,29000,42500,84000,4700,16000,25000,34000,44000,63000,97000); { Armourcost }
+ suitcost:array[0..3] of longint=(0,4500,13500,48000); { Suitcost }
+ WrrSuitSellPrice:array[0..3] of longint=(0,3250,9800,35000); { Wrr suit sell price }
+ WrrAmmoCost:array[0..10] of longint=(0,400,850,1525,2800,3100,5800,9000,16500,95000,180000); { Wrr ammo cost }
 procedure EnterUndergroundLab;
 implementation
 uses OOLIB,OODISP,OOIO,OOCOMM;
@@ -37,11 +37,11 @@ procedure VisitGeneticsLab; forward;
 { BuyWrrEquipment - Buy WRR equipment }
 procedure BuyWrrEquipment;
 var I:byte;
- Amt:longint;
- Ch:char;
+ Amt:longint;                     { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
  J:byte;
- fill8:byte;
- Done:boolean;
+ fill8:byte;                      { Preserve data segment spacing }
+ Done:boolean;                    { Loop termination flag }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -157,11 +157,11 @@ end;
 { SellWrrEquipment - Sell WRR equipment }
 procedure SellWrrEquipment;
 var I:byte;
- fill1:byte;
+ fill1:byte;                      { Preserve data segment spacing }
  J:byte;
- Found:boolean;
- SlotList:Tarray_1_20_of_byte;
- Line:Str80;
+ Found:boolean;                   { Indicates a matching entry }
+ SlotList:Tarray_1_20_of_byte;    { Slot list }
+ Line:Str80;                      { Current line of text }
 begin
  I:=0;
  for J:=1 to 20 do SlotList[J]:=0;
@@ -221,7 +221,7 @@ begin
 end;
 { WrrEquipmentMenu - WRR equipment menu }
 procedure WrrEquipmentMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
  J:byte;
 begin
@@ -287,11 +287,11 @@ begin
 end;
 { BuyWrrWeapons - Buy WRR weapons }
 procedure BuyWrrWeapons;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
  I:byte;
- Ch:char;
- Found:boolean;
- Amt:longint;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
+ Amt:longint;                     { Amount under consideration }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -407,7 +407,7 @@ begin
 end;
 { SellWrrWeapons - Sell WRR weapons }
 procedure SellWrrWeapons;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
 begin
  I:=0;
@@ -491,7 +491,7 @@ begin
 end;
 { WrrWeaponsMenu - WRR weapons menu }
 procedure WrrWeaponsMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -527,8 +527,8 @@ end;
 procedure BuyWrrArmor;
 var I:byte;
  J:byte;
- Ch:char;
- fill3:byte;
+ Ch:char;                         { Input character or menu response }
+ fill3:byte;                      { Preserve data segment spacing }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -585,8 +585,8 @@ begin
 end;
 { SellWrrArmor - Sell WRR armor }
 procedure SellWrrArmor;
-var Ch:char;
- Amt:longint;
+var Ch:char;                      { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
 begin
  Amt:=0;
  TermLineFlags[5]:=0;
@@ -625,7 +625,7 @@ begin
 end;
 { WrrArmorMenu - WRR armor menu }
 procedure WrrArmorMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -657,9 +657,9 @@ end;
 { BuyWrrSuits - Buy WRR suits }
 procedure BuyWrrSuits;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:byte;
- fill3:byte;
+ fill3:byte;                      { Preserve data segment spacing }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -697,7 +697,7 @@ begin
 end;
 { SellWrrSuits - Sell WRR suits }
 procedure SellWrrSuits;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  TermLineFlags[5]:=0;
  CheckTimeLeft;
@@ -719,7 +719,7 @@ begin
 end;
 { WrrSuitsMenu - WRR suits menu }
 procedure WrrSuitsMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -753,7 +753,7 @@ procedure WrrAmmoMenu;
 var I:byte;
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -850,8 +850,8 @@ begin
 end;
 { WeaponsResearchMenu - Weapons research menu }
 procedure WeaponsResearchMenu;
-var Ch:char;
- fill1:byte;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -891,7 +891,7 @@ begin
 end;
 { VisitBioTechLab - Visit bio tech lab }
 procedure VisitBioTechLab;
-var Amt:longint;
+var Amt:longint;                  { Amount under consideration }
  I:byte;
  J:byte;
 begin
@@ -1148,7 +1148,7 @@ end;
 procedure EnterUndergroundLab;
 var I:byte;
  J:byte;
- fill2:array[1..44] of byte;
+ fill2:array[1..44] of byte;      { Preserve data segment spacing }
 begin
  SendCRLF;
  SendLn(AnsiColor(9)+'As you reach the bottom of the stairs, a blue fluorescent begins to glow');

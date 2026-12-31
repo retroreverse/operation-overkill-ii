@@ -8,21 +8,24 @@ interface
 uses oocrt,dos,OOGLOBAL;
 type
  Tarray_1_3_of_byte=array[1..3] of byte;
- TRec_0_1BEE_56=record f0:char; f1:Str80; end;
+ TRec_0_1BEE_56=record f0:char; { +0x00 unknown }
+   f1:Str80; { +0x01 unknown }
+   end;
 const
  itemprice:array[0..45] of longint=(0,5,120,175,280,500,450,800,900,1100,1800,3000,8625,29515,5000,5000,5000,7250,10,
   125,150,75,50,5000,17500,75,1025,195,4500,22500,8750,1900,36600,150,75,85,250,350,95,825,500,175,2525,70,265,1200);
  suitprice:array[0..27] of longint=(0,200,2000,4000,8000,14500,25000,40000,3000,6000,8500,13000,19500,27000,45000,65000,
   300,350,1000,2500,4000,6000,10000,12500,15000,21000,38000,0);
  PvpWeaponCost:array[1..14] of longint=(700,4250,9500,18000,32500,55750,0,7500,12000,19250,30500,41000,64750,0);
+  { Pvp weapon cost }
 var
- GuardDisplayName:Str30;
- GuardTargetName:Str30;
- fill103B:byte;
- fill103C:array[1..256] of byte;
- wield1:Tarray_1_3_of_byte;
- wield2:Tarray_1_3_of_byte;
- PvpDamageTotal:integer;
+ GuardDisplayName:Str30;          { Guard display name }
+ GuardTargetName:Str30;           { Guard target name }
+ fill103B:byte;                   { Preserve data segment spacing }
+ fill103C:array[1..256] of byte;  { Preserve data segment spacing }
+ wield1:Tarray_1_3_of_byte;       { Wield1 }
+ wield2:Tarray_1_3_of_byte;       { Wield2 }
+ PvpDamageTotal:integer;          { Pvp damage total }
 procedure LoadMonsterFighter;
 procedure PickRandomMonster;
 procedure ResetMonsterRec;
@@ -130,7 +133,7 @@ begin
 end;
 { PickRandomMonster - Pick random monster }
 procedure PickRandomMonster;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
 begin
  OpponentRecNum:=101;
  assign(f_r631,DataPath+monstersfn);
@@ -230,7 +233,7 @@ procedure CalcPvpDamage(Flag:boolean; Num:byte);
 var I:integer;
  J:integer;
  K:integer;
- Line:Str10;
+ Line:Str10;                      { Current line of text }
 begin
  if not Flag then begin
   if wield1[2]=1 then K:=player.f134
@@ -266,8 +269,8 @@ end;
 { GuardAttackRound - Guard attack round }
 procedure GuardAttackRound;
 var I:byte;
- Found:boolean;
- Line:Str10;
+ Found:boolean;                   { Indicates a matching entry }
+ Line:Str10;                      { Current line of text }
 begin
  PvpDamageTotal:=0;
  Found:=false;
@@ -303,7 +306,7 @@ end;
 { EnemyAttackRound - Enemy attack round }
 procedure EnemyAttackRound;
 var I:byte;
- Line:Str10;
+ Line:Str10;                      { Current line of text }
 begin
  PvpDamageTotal:=0;
  if not CheckWeaponJammed(true) then begin
@@ -338,7 +341,7 @@ end;
 procedure ResolvePvpMelee;
 var I:byte;
  J:byte;
- Line:Str10;
+ Line:Str10;                      { Current line of text }
 begin
  Line:=PadStr('['+IntToStr(player.f122[1])+']',false,5);
  Line:=Line+PadStr('['+IntToStr(player2.f122[1])+']',false,5);
@@ -394,12 +397,12 @@ begin
 end;
 { TryEnemyRetreat - Try enemy retreat }
 procedure TryEnemyRetreat(var Flag:boolean);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:byte;
  K:byte;
- Idx:integer;
- Amt:longint;
+ Idx:integer;                     { Selected entry number }
+ Amt:longint;                     { Amount under consideration }
 begin
  if player2.f122[1]>=player.f122[1] then exit;
  if player2.f124 div 4<player2.f122[1] then exit;
@@ -509,12 +512,12 @@ begin
 end;
 { TryGuardRetreat - Try guard retreat }
 procedure TryGuardRetreat(var Flag:boolean);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:byte;
  K:byte;
- Idx:integer;
- Amt:longint;
+ Idx:integer;                     { Selected entry number }
+ Amt:longint;                     { Amount under consideration }
 begin
  if player.f122[1]>=player2.f122[1] then exit;
  if player.f124 div 4<player.f122[1] then exit;
@@ -581,7 +584,7 @@ begin
 end;
 { ApplyArmorWear - Apply armor wear }
 procedure ApplyArmorWear(PlrRec:TPlayer; var SlotList:Tarray_1_3_of_byte);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  if SlotList[2]=1 then begin
   if (PlrRec.f138[1]<8) and (PlrRec.f138[1]>0) then begin
@@ -641,10 +644,10 @@ procedure SelectPvpWeapon(Flag:boolean; Num:byte);
 var I:integer;
  J:integer;
  K:integer;
- Idx:integer;
- Code:integer;
+ Idx:integer;                     { Selected entry number }
+ Code:integer;                    { Numeric result or status code }
  Tmp:integer;
- Slot:integer;
+ Slot:integer;                    { Result from round }
 begin
  K:=0;
  Idx:=0;
@@ -723,9 +726,9 @@ end;
 { GuardWieldRound - Guard wield round }
 procedure GuardWieldRound;
 var I:integer;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
  TmpStr:Str80;
 begin
  Line:=handnames[wield1[1]];
@@ -770,9 +773,9 @@ end;
 { EnemyWieldRound - Enemy wield round }
 procedure EnemyWieldRound;
 var I:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  TmpStr:Str80;
 begin
  Line:=handnames[wield1[1]];
@@ -878,8 +881,8 @@ begin
 end;
 { ChooseBestWeapons - Choose best weapons }
 procedure ChooseBestWeapons;
-var Found:boolean;
- Ok:boolean;
+var Found:boolean;                { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  Found:=false;
  Ok:=false;
@@ -901,8 +904,8 @@ end;
 { ClearWieldSlots - Clear wield slots }
 procedure ClearWieldSlots;
 var I:byte;
- fill1:byte;
- fill2:array[1..2] of byte;
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:array[1..2] of byte;       { Preserve data segment spacing }
 begin
  for I:=1 to 3 do wield1[I]:=0;
  for I:=1 to 3 do wield2[I]:=0;
@@ -916,7 +919,7 @@ begin
 end;
 { RunAutoBattle - Run auto battle }
 procedure RunAutoBattle;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
 begin
  CombatEnded:=false;
  OpponentFled:=false;
@@ -957,11 +960,11 @@ begin
 end;
 { GuardUseMedpack - Guard use medpack }
 procedure GuardUseMedpack;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
  I:byte;
  J:byte;
  K:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  if player.f131>0 then begin
@@ -992,14 +995,14 @@ begin
 end;
 { GuardVisitSupply - Guard visit supply }
 procedure GuardVisitSupply;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
  I:byte;
  J:byte;
- fill3:byte;
- fill4:array[1..4] of byte;
- Amt:longint;
- Total:longint;
- Cost:longint;
+ fill3:byte;                      { Preserve data segment spacing }
+ fill4:array[1..4] of byte;       { Preserve data segment spacing }
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Cost:longint;                    { Cost }
  Num:longint;
 begin
  WriteGameLog('N','The Gate Guard visits the Supply Room with '+IntToStr(player.f77)+' crystals');
@@ -1156,7 +1159,7 @@ begin
 end;
 { CheckGuardAlive - Check guard alive }
 function CheckGuardAlive:boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
 begin
  Found:=false;

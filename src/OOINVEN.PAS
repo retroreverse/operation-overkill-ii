@@ -58,7 +58,7 @@ end;
 function CountGroundItems(Num:byte; Idx:byte; Mode:byte):boolean;
 var I:integer;
  J:integer;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  if Mode=2 then begin
   J:=300;
@@ -100,25 +100,26 @@ end;
 { PickupNearbyItem - Pickup nearby item }
 procedure PickupNearbyItem(Num:byte);
 var TmpStr:string[60];
- Col:integer;
- Row:integer;
+ Col:integer;                     { Col }
+ Row:integer;                     { Row }
  I2:integer;
  I3:integer;
  I4:integer;
  I5:integer;
- SlotList:array[1..27] of TPair;
- ItemList:array[27..38] of TPair;
- RankList:array[39..41] of integer;
- WorkArr:array[42..86] of TPair;
- Total:longint;
- Cost:longint;
- Done2:boolean;
- NameStr:Str80;
- Flags:Tarray_1_20_of_byte;
+ SlotList:array[1..27] of TPair;  { Slot list }
+ ItemList:array[27..38] of TPair; { Item list }
+ RankList:array[39..41] of integer; { Rank list }
+ WorkArr:array[42..86] of TPair;  { Work arr }
+ Total:longint;                   { Running total }
+ Cost:longint;                    { Cost }
+ Done2:boolean;                   { Done2 }
+ NameStr:Str80;                   { Name text }
+ Flags:Tarray_1_20_of_byte;       { Flags }
  I6:byte;
+ { Test for an item within reach of the player. }
  function HasNearbyItem:boolean;
  var Tmp:word;
-  Valid:boolean;
+  Valid:boolean;                  { Valid }
  begin
   Valid:=true;
   Tmp:=I4-1;
@@ -129,6 +130,7 @@ var TmpStr:string[60];
   until not Valid or (Tmp=I3);
   HasNearbyItem:=Valid;
  end;
+ { List the items within reach of the player. }
  procedure ShowNearbyItems;
  var Tmp:integer;
  begin
@@ -597,15 +599,15 @@ begin
 end;
 { DropItemMenu - Drop item menu }
 procedure DropItemMenu;
-var Line:Str80;
- SlotList:Tarray_1_20_of_byte;
+var Line:Str80;                   { Current line of text }
+ SlotList:Tarray_1_20_of_byte;    { Slot list }
  I:integer;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- Amt:longint;
- Code:byte;
+ Amt:longint;                     { Amount under consideration }
+ Code:byte;                       { Numeric result or status code }
  Buf:Str20;
 begin
  for K:=1 to 20 do SlotList[K]:=0;
@@ -875,7 +877,7 @@ begin
 end;
 { ShowAssistHelp - Show assist help }
 procedure ShowAssistHelp;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
 begin
  I:=2;
@@ -904,8 +906,8 @@ begin
 end;
 { CheckLowHealthWarn - Check low health warn }
 procedure CheckLowHealthWarn(Num:byte; Flag:boolean);
-var fill0:array[1..2] of byte;
- Found:boolean;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  if player.f122[1]<=0 then exit;
@@ -956,7 +958,7 @@ begin
 end;
 { IsLowLevelRecruit - Is low level recruit }
 function IsLowLevelRecruit:boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  case player.f85 of
   0..4: Found:=true;
@@ -972,7 +974,7 @@ end;
 procedure CheckRadiationTick;
 var I:byte;
  J:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  I:=0;
@@ -1029,7 +1031,7 @@ end;
 { UpdateTermHP - Update ANSIterm hp }
 procedure UpdateTermHP;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:byte;
 begin
  if not player.f64 then exit;
@@ -1043,7 +1045,7 @@ begin
 end;
 { FindBaseAtPos - Find base at position }
 function FindBaseAtPos(var Num:byte; Idx:byte; Mode:byte; PosX:byte):boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Num:=0;
  Found:=false;
@@ -1057,7 +1059,7 @@ begin
 end;
 { IsShipAtPos - Is ship at position }
 function IsShipAtPos(Num:byte; Idx:byte; Mode:byte):boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Found:=false;
  if (Num=r_r33.p1.x) and ((Idx=r_r33.p1.y) and ((player.f114=r_r33.p1.z) and (Mode=1))) then Found:=true
@@ -1067,7 +1069,7 @@ end;
 { FindPlayerAtPos - Find player at position }
 function FindPlayerAtPos(Num:byte; Idx:byte; Mode:byte):boolean;
 var I:integer;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  I:=0;
  Found:=false;
@@ -1094,7 +1096,7 @@ begin
 end;
 { GetSpecialTileGlyph - Get special tile glyph }
 function GetSpecialTileGlyph(Num:byte; Idx:byte; TextStr:Str2; Mode:byte):Str2;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
 begin
  I:=0;
@@ -1114,7 +1116,7 @@ begin
 end;
 { FormatMapCoord - Format map coord }
 function FormatMapCoord(Num:byte; Amt:longint):Str15;
-var Line:Str15;
+var Line:Str15;                   { Current line of text }
 begin
  str(Amt,Line);
  case Num of
@@ -1186,7 +1188,7 @@ begin
 end;
 { GetTerrainLegend - Get terrain legend }
 function GetTerrainLegend(Num:byte; Flag:boolean; Enabled:boolean):Str80;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
  I:byte;
 begin
  Line:='?? = Unknown              ';
@@ -1259,9 +1261,9 @@ begin
 end;
 { RenderMapCell - Render map cell }
 procedure RenderMapCell(var Num:byte; Idx:byte; Mode:byte; Ch:char; PosX:byte);
-var Amt:longint;
+var Amt:longint;                  { Amount under consideration }
  I:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
 begin
  Num:=ord(map[Idx][Mode]^);
  if IsOutOfBounds(Idx,Mode) then Num:=1;
@@ -1318,12 +1320,12 @@ begin
 end;
 { NextLegendLine - Next legend line }
 procedure NextLegendLine(var SlotList:Tarray_1_40_of_boolean; Flag:boolean);
-var Found:boolean;
- Ok:boolean;
+var Found:boolean;                { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
  I:byte;
- fill3:byte;
- fill4:byte;
- Line:Str80;
+ fill3:byte;                      { Preserve data segment spacing }
+ fill4:byte;                      { Preserve data segment spacing }
+ Line:Str80;                      { Current line of text }
 begin
  I:=1;
  Found:=false;
@@ -1350,7 +1352,7 @@ end;
 { HasLegendFlags - Has legend flags }
 function HasLegendFlags(SlotList:Tarray_1_40_of_boolean):boolean;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  for I:=1 to 40 do if SlotList[I]=true then Found:=true;
@@ -1358,7 +1360,7 @@ begin
 end;
 { DrawMapCell - Draw map cell }
 procedure DrawMapCell(Num:byte; Idx:byte; Ch:char; Mode:byte);
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
  I:byte;
 begin
  if (TermLineFlags[5]<>0) and (AbortKeyChar=' ') then exit;
@@ -1374,13 +1376,13 @@ begin
 end;
 { DrawLocalMap - Draw local map }
 procedure DrawLocalMap;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
  Buf:Str20;
  I:byte;
  J:byte;
  K:integer;
- Idx:integer;
- Slot:integer;
+ Idx:integer;                     { Selected entry number }
+ Slot:integer;                    { Slot }
 begin
  if NeedRedrawMap then begin
   if not AnsiTermActive then begin
@@ -1560,8 +1562,8 @@ begin
 end;
 { ScanLocalArea - Scan local area }
 procedure ScanLocalArea(Ch:char; Num:byte; Idx:byte; Flag:boolean; Mode:byte);
-var SlotList:Tarray_1_40_of_boolean;
- Found:boolean;
+var SlotList:Tarray_1_40_of_boolean; { Slot list }
+ Found:boolean;                   { Indicates a matching entry }
  I:byte;
 begin
  Found:=true;

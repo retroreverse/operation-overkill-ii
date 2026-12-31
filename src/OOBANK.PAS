@@ -17,9 +17,9 @@ procedure WithdrawCrystals(Flag:boolean); forward;
 procedure SquadronBankMenu; forward;
 { TransferCrystals - Transfer crystals }
 procedure TransferCrystals;
-var Amt:longint;
- Total:longint;
- Line:Str20;
+var Amt:longint;                  { Amount under consideration }
+ Total:longint;                   { Running total }
+ Line:Str20;                      { Current line of text }
 begin
  if player.f181>0 then ShowAlert('Your loan prohibits you from transferring crystals to another account.')
  else begin
@@ -59,8 +59,8 @@ begin
 end;
 { ApplyForLoan - Apply for loan }
 procedure ApplyForLoan;
-var Amt:longint;
- Ch:char;
+var Amt:longint;                  { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
  I:byte;
  J:byte;
 begin
@@ -134,16 +134,16 @@ end;
 procedure RepayBankLoan;
 var I:byte;
  J:integer;
- Done:boolean;
- Found:boolean;
- Amt:longint;
- Total:longint;
- Ch:char;
+ Done:boolean;                    { Loop termination flag }
+ Found:boolean;                   { Indicates a matching entry }
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Ch:char;                         { Input character or menu response }
  K:byte;
- Line:Str80;
- Idx:integer;
+ Line:Str80;                      { Current line of text }
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- Code:byte;
+ Code:byte;                       { Numeric result or status code }
 begin
  ClearScreen;
  SendLn(AnsiColor(3)+'As you step up to the bank loan window, a dark haired clerk drops a heavy');
@@ -355,8 +355,8 @@ begin
 end;
 { DepositCrystals - Deposit crystals }
 procedure DepositCrystals(Num:byte);
-var Amt:longint;
- Total:longint;
+var Amt:longint;                  { Amount under consideration }
+ Total:longint;                   { Running total }
 begin
  SendCRLF;
  if player.f77>0 then begin
@@ -397,8 +397,8 @@ begin
 end;
 { WithdrawCrystals - Withdraw crystals }
 procedure WithdrawCrystals(Flag:boolean);
-var Amt:longint;
- Ch:char;
+var Amt:longint;                  { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
 begin
  SendCRLF;
  if ((player.f177>0) and not Flag) or ((r_r57.f53>0) and (Flag=true)) then begin
@@ -433,7 +433,7 @@ begin
 end;
 { SquadronBankMenu - Squadron bank menu }
 procedure SquadronBankMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  if player.f176>0 then begin
@@ -478,7 +478,7 @@ begin
 end;
 { StorageBankMenu - Storage bank menu }
 procedure StorageBankMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   ClearScreen;

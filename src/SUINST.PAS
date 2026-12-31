@@ -11,12 +11,12 @@ const
   'WILDCAT!     ','WWIV         ','PHOENIX      ','GT POWER 15.x','REMOTEACCESS ','QUICKBBS     ','SEARCHLIGHT  ',
   'NO CHANGE    ');
 var
- str1d74:Str80;
- list1:array[0..31] of Str80;
- list3:array[0..2] of Str80;
- list2:array[0..14] of Str80;
- str2d9a:Str80;
- str2dec:Str80;
+ str1d74:Str80;                   { Used by InitDefaultFiles }
+ list1:array[0..31] of Str80;     { List1 }
+ list3:array[0..2] of Str80;      { List3 }
+ list2:array[0..14] of Str80;     { List2 }
+ str2d9a:Str80;                   { Shared by PromptSaveChanges and ReadConfigFile }
+ str2dec:Str80;                   { Shared by PromptSaveChanges and ReadConfigFile }
 function StripSetupLine(TextStr:Str80):Str80;
 procedure PromptSaveChanges(var Flag:boolean);
 procedure ReadConfigFile;
@@ -46,7 +46,7 @@ begin
 end;
 { ShowBbsTypeInfo - Show BBS type info }
 procedure ShowBbsTypeInfo(Num:byte);
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  DrawShadowWindow(7,5,75,20,15,1,4);
  GotoXY(1,1);
@@ -81,14 +81,14 @@ begin
 end;
 { ValidateConfig - Validate config }
 procedure ValidateConfig;
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
  I:byte;
  J:byte;
  K:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
  Buf:Str80;
- Amt:longint;
- fill5A:byte;
+ Amt:longint;                     { Amount under consideration }
+ fill5A:byte;                     { Preserve data segment spacing }
 begin
  for I:=1 to 37 do
   case I of
@@ -367,10 +367,10 @@ begin
 end;
 { ParsePathSpec - Parse path specification }
 function ParsePathSpec(var TextStr:string; var NameStr:Str80):boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:integer;
- Ok:boolean;
+ Ok:boolean;                      { Result of the current operation }
 begin
  NameStr:='';
  Found:=false;
@@ -393,12 +393,12 @@ begin
 end;
 { PromptSaveChanges - Prompt save changes }
 procedure PromptSaveChanges(var Flag:boolean);
-var TxtFile:text;
- fout:text;
+var TxtFile:text;                 { Text file handle }
+ fout:text;                       { Fout }
  n:byte;
- line:Str80;
+ line:Str80;                      { Line }
  Buf:Str80;
- BinFile:file;
+ BinFile:file;                    { Bin file handle }
  TmpStr:Str80;
 begin
  Flag:=false;
@@ -531,10 +531,10 @@ end;
 procedure ReadConfigFile;
 var I:byte;
  Buf:Str80;
- Found:boolean;
- fill53:byte;
- fill54:array[1..128] of byte;
- fillD4:byte;
+ Found:boolean;                   { Indicates a matching entry }
+ fill53:byte;                     { Preserve data segment spacing }
+ fill54:array[1..128] of byte;    { Preserve data segment spacing }
+ fillD4:byte;                     { Preserve data segment spacing }
 begin
  DrawShadowBox(9,7,71,9,15,2,1);
  GotoXY(11,8);
@@ -588,8 +588,8 @@ begin
 end;
 { CheckDiskSpace - Check disk space }
 procedure CheckDiskSpace;
-var Amt:longint;
- Ch:char;
+var Amt:longint;                  { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
 begin
  Amt:=DiskFree(0);
  if Amt<47015 then begin
@@ -674,18 +674,18 @@ begin
 end;
 { RunFirstInstall - Run first install }
 procedure RunFirstInstall(Num:byte);
-var list1on:array[0..31] of boolean;
- list3on:array[0..2] of boolean;
- list2on:array[0..14] of boolean;
+var list1on:array[0..31] of boolean; { List1on }
+ list3on:array[0..2] of boolean;  { List3on }
+ list2on:array[0..14] of boolean; { List2on }
  n:byte;
  I:byte;
  J:byte;
  K:byte;
- Ch:char;
- Found:boolean;
- Ok:boolean;
- Done:boolean;
- Idx:byte;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
+ Done:boolean;                    { Loop termination flag }
+ Idx:byte;                        { Selected entry number }
 begin
  InitDefaultFiles;
  if Num=1 then begin

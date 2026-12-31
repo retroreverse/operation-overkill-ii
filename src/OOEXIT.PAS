@@ -36,9 +36,9 @@ end;
 { SaveBases - Save bases }
 procedure SaveBases;
 var I:byte;
- fill1:byte;
- fill2:array[1..40] of byte;
- fill2A:byte;
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:array[1..40] of byte;      { Preserve data segment spacing }
+ fill2A:byte;                     { Preserve data segment spacing }
 begin
  assign(f_base,DataPath+basesfn);
  reset(f_base);
@@ -81,8 +81,8 @@ end;
 { SavePlayerOnExit - Save player on exit }
 procedure SavePlayerOnExit;
 var I:byte;
- fill1:byte;
- fill2:Tarray_1_4_of_byte;
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:Tarray_1_4_of_byte;        { Preserve data segment spacing }
 begin
  if not UnlimitedSupply then SaveSupplyData;
  SyncSystemClock;

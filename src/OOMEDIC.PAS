@@ -8,17 +8,18 @@ interface
 uses oocrt,dos,OOGLOBAL;
 const
  SupplyWpnCost:array[0..14] of longint=(0,700,4250,9500,18000,32500,55750,0,7500,12000,19250,30500,41000,64750,0);
+  { Supply weapon cost }
  SupplyWpnSell:array[0..26] of longint=(0,200,2000,4000,8000,14500,25000,40000,3000,6000,8500,13000,19500,27000,45000,
   65000,
   300,350,1000,2500,4000,6000,10000,12500,15000,21000,38000);
- SupplyArmorCost:array[0..4] of longint=(0,4500,14500,29000,42500);
- SupplyAmmoCost:array[0..6] of integer=(0,600,1000,1725,3000,3300,6000);
- SupplyEquipCost:array[0..12] of longint=(0,50,200,300,500,800,1000,1500,1750,2000,3000,5000,15000);
+ SupplyArmorCost:array[0..4] of longint=(0,4500,14500,29000,42500); { Supply armor cost }
+ SupplyAmmoCost:array[0..6] of integer=(0,600,1000,1725,3000,3300,6000); { Supply ammo cost }
+ SupplyEquipCost:array[0..12] of longint=(0,50,200,300,500,800,1000,1500,1750,2000,3000,5000,15000); { Supply equip cost }
  SupplyEquipSell:array[0..45] of longint=(0,5,120,175,280,500,450,800,900,1100,1800,3000,8625,29515,5000,5000,5000,
   7250,10,125,
   150,75,50,5000,17500,75,1025,195,4500,22500,8750,1900,36600,150,75,85,250,350,95,825,500,175,2525,70,265,1200);
- SupplySuitSell:array[0..2] of integer=(0,2250,5800);
- SupplySuitCost:array[0..2] of longint=(0,4500,13500);
+ SupplySuitSell:array[0..2] of integer=(0,2250,5800); { Supply suit sell }
+ SupplySuitCost:array[0..2] of longint=(0,4500,13500); { Supply suit cost }
 procedure HospitalMenu;
 procedure SupplyRoomMenu;
 procedure SquadronsMenu;
@@ -54,13 +55,13 @@ procedure SquadLeaderMenu; forward;
 { TreatHospitalSvc - Treat hospital service }
 procedure TreatHospitalSvc(Ch:char);
 var I:byte;
- fill1:byte;
+ fill1:byte;                      { Preserve data segment spacing }
  J:byte;
- Key:char;
+ Key:char;                        { Key }
  K:integer;
- Found:boolean;
- Ok:boolean;
- Idx:integer;
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
+ Idx:integer;                     { Selected entry number }
 begin
  case Ch of
   'N': begin
@@ -186,13 +187,13 @@ begin
 end;
 { HospitalMenu - Hospital menu }
 procedure HospitalMenu;
-var Ch:char;
- Amt:longint;
- Key:char;
+var Ch:char;                      { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
+ Key:char;                        { Key }
  I:byte;
- Choice:char;
- fill9:byte;
- fillA:byte;
+ Choice:char;                     { Choice }
+ fill9:byte;                      { Preserve data segment spacing }
+ fillA:byte;                      { Preserve data segment spacing }
 begin
  repeat
   CheckTimeLeft;
@@ -364,8 +365,8 @@ end;
 procedure BuySupplyWeapons;
 var I:byte;
  J:byte;
- Ch:char;
- Found:boolean;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -459,9 +460,9 @@ begin
 end;
 { SellSupplyWeapons - Sell supply weapons }
 procedure SellSupplyWeapons;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
 begin
  I:=0;
  repeat
@@ -552,7 +553,7 @@ begin
 end;
 { SupplyWeaponsMenu - Supply weapons menu }
 procedure SupplyWeaponsMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -592,8 +593,8 @@ end;
 procedure BuySupplyArmor;
 var I:byte;
  J:byte;
- Ch:char;
- Found:boolean;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -672,8 +673,8 @@ begin
 end;
 { SellSupplyArmor - Sell supply armor }
 procedure SellSupplyArmor;
-var Ch:char;
- Amt:longint;
+var Ch:char;                      { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
 begin
  Amt:=0;
  TermLineFlags[5]:=0;
@@ -713,7 +714,7 @@ begin
 end;
 { SupplyArmorMenu - Supply armor menu }
 procedure SupplyArmorMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -750,7 +751,7 @@ procedure SupplyAmmoMenu;
 var I:byte;
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -834,10 +835,10 @@ end;
 { BuySupplyEquip - Buy supply equipment }
 procedure BuySupplyEquip;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:byte;
- Found:boolean;
- Done:boolean;
+ Found:boolean;                   { Indicates a matching entry }
+ Done:boolean;                    { Loop termination flag }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -920,9 +921,9 @@ end;
 procedure SellSupplyEquip;
 var I:byte;
  J:byte;
- Found:boolean;
- SlotList:Tarray_1_20_of_byte;
- Line:Str80;
+ Found:boolean;                   { Indicates a matching entry }
+ SlotList:Tarray_1_20_of_byte;    { Slot list }
+ Line:Str80;                      { Current line of text }
 begin
  I:=0;
  for J:=1 to 20 do SlotList[1]:=0;
@@ -979,7 +980,7 @@ begin
 end;
 { SellSupplySuit - Sell supply suit }
 procedure SellSupplySuit;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  TermLineFlags[5]:=0;
  CheckTimeLeft;
@@ -1003,9 +1004,9 @@ end;
 { BuySupplySuits - Buy supply suits }
 procedure BuySupplySuits;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -1071,8 +1072,8 @@ begin
 end;
 { SupplySuitsMenu - Supply suits menu }
 procedure SupplySuitsMenu;
-var Ch:char;
- fill1:byte;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -1106,8 +1107,8 @@ begin
 end;
 { SupplyEquipMenu - Supply equipment menu }
 procedure SupplyEquipMenu;
-var Ch:char;
- fill1:byte;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -1145,7 +1146,7 @@ begin
 end;
 { SupplyRoomMenu - Supply room menu }
 procedure SupplyRoomMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  if not UnlimitedSupply then begin
   ClearScreen;
@@ -1199,7 +1200,7 @@ end;
 { SquadNameInUse - Squadron name in use }
 function SquadNameInUse(TextStr:Str20):boolean;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  I:=0;
@@ -1217,7 +1218,7 @@ begin
 end;
 { HasSquadMembers - Has squadron members }
 function HasSquadMembers:boolean;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
 begin
  Done:=false;
@@ -1258,7 +1259,7 @@ end;
 { ListAllSquadrons - List all squadrons }
 procedure ListAllSquadrons;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  ClearScreen;
@@ -1280,10 +1281,10 @@ begin
 end;
 { CreateSquadron - Create squadron }
 procedure CreateSquadron;
-var Ch:char;
- Line:Str20;
+var Ch:char;                      { Input character or menu response }
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
  I:byte;
  J:byte;
 begin
@@ -1348,8 +1349,8 @@ end;
 procedure JoinSquadron;
 var I:byte;
  J:byte;
- Line:Str20;
- Found:boolean;
+ Line:Str20;                      { Current line of text }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  if player.f176=0 then begin
   ListAllSquadrons;
@@ -1396,7 +1397,7 @@ begin
 end;
 { LeaveSquadron - Leave squadron }
 procedure LeaveSquadron;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  if player.f176<=0 then exit;
@@ -1435,7 +1436,7 @@ begin
 end;
 { DisbandSquadron - Disband squadron }
 procedure DisbandSquadron;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  SendCRLF;
@@ -1475,8 +1476,8 @@ begin
 end;
 { ChangeSquadCode - Change squadron code }
 procedure ChangeSquadCode;
-var Ch:char;
- Line:Str20;
+var Ch:char;                      { Input character or menu response }
+ Line:Str20;                      { Current line of text }
 begin
  SendCRLF;
  SendStr(AnsiColor(12)+'Do you want to change the Squadron Access Code?  é ');
@@ -1503,7 +1504,7 @@ begin
 end;
 { KickSquadMember - Kick squadron member }
 procedure KickSquadMember;
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
 begin
  if HasSquadMembers then begin
   ShowSquadMembers;
@@ -1573,7 +1574,7 @@ begin
 end;
 { SquadronsMenu - Squadrons menu }
 procedure SquadronsMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   CheckTimeLeft;

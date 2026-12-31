@@ -7,7 +7,7 @@ unit OOLOGIN;
 interface
 uses oocrt,dos,OOGLOBAL;
 var
- LoginHasAlerts:boolean;
+ LoginHasAlerts:boolean;          { Login has alerts }
 procedure RunPlayerLogin;
 implementation
 uses OOLIB,OODISP,OOIO,OOCOMM;
@@ -27,10 +27,10 @@ procedure CheckAfbStatus; forward;
 procedure ShowComplexIntro; forward;
 { CheckInterBbsMsg - Check inter BBS message }
 procedure CheckInterBbsMsg;
-var Line:string;
+var Line:string;                  { Current line of text }
  I:integer;
- BinFile:file;
- fill182:array[1..2] of byte;
+ BinFile:file;                    { Bin file handle }
+ fill182:array[1..2] of byte;     { Preserve data segment spacing }
 begin
  if not InterBbsMode then exit;
  assign(BinFile,DataPath+'OW1.DOS');
@@ -222,17 +222,18 @@ end;
 { ShowInformReport - Show inform report }
 procedure ShowInformReport;
 var Num:byte;
- Code:byte;
+ Code:byte;                       { Numeric result or status code }
  Tmp:integer;
- Slot:integer;
- Flag:boolean;
- Valid:boolean;
- BinFile:file of TInfo;
- fill88:array[1..124] of byte;
- fill104:byte;
+ Slot:integer;                    { Slot }
+ Flag:boolean;                    { indicator }
+ Valid:boolean;                   { Valid }
+ BinFile:file of TInfo;           { Bin file handle }
+ fill88:array[1..124] of byte;    { Preserve data segment spacing }
+ fill104:byte;                    { Preserve data segment spacing }
+ { Pause between pages of information. }
  procedure PromptInformMore(var Done:boolean);
- var Key:char;
-  Idx:byte;
+ var Key:char;                    { Result from upcase }
+  Idx:byte;                       { Selected entry number }
  begin
   SendStr(AnsiColor(5)+'(Continue? Y/N)  é ');
   repeat
@@ -361,13 +362,13 @@ begin
 end;
 { ReadPendingEmail - Read pending email }
 procedure ReadPendingEmail;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
  J:integer;
  K:integer;
- Ok:boolean;
- BinFile:file of TMail;
- fill88:array[1..1728] of byte;
+ Ok:boolean;                      { Result of the current operation }
+ BinFile:file of TMail;           { Bin file handle }
+ fill88:array[1..1728] of byte;   { Preserve data segment spacing }
 begin
  assign(f_mail,DataPath+emailfn);
  reset(f_mail);
@@ -440,11 +441,11 @@ begin
 end;
 { ShowWelcomeStory - Show welcome story }
 procedure ShowWelcomeStory;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
- fill2:array[1..14] of byte;
+ fill2:array[1..14] of byte;      { Preserve data segment spacing }
  J:integer;
- fill12:array[1..2] of byte;
+ fill12:array[1..2] of byte;      { Preserve data segment spacing }
 begin
  SendCRLF;
  Delay(1000);
@@ -581,7 +582,7 @@ end;
 { ShowPrisonerList - Show prisoner list }
 procedure ShowPrisonerList;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  assign(f_r24,DataPath+prisonfn);
  reset(f_r24);
@@ -641,9 +642,9 @@ end;
 { CheckVaccineDecay - Check vaccine decay }
 procedure CheckVaccineDecay;
 var I:byte;
- fill1:byte;
- fill2:array[1..2] of byte;
- Found:boolean;
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:array[1..2] of byte;       { Preserve data segment spacing }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=true;
  for I:=1 to 9 do
@@ -759,7 +760,7 @@ end;
 procedure ShowComplexIntro;
 var I:byte;
  J:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
 begin
  Line:=WorldMapFile;
  I:=0;

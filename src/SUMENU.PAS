@@ -20,7 +20,7 @@ function EditIntField(ColX:byte; RowY:byte; BoxFg:byte; BoxBg:byte; FldFg:byte; 
 procedure PickFromList(ColX:byte; RowY:byte; ItemCnt:byte; Items:Tarray_1_10_of_string_20_;
   BoxFg:byte; BoxBg:byte; HiFg:byte; HiBg:byte;
  var 
-  OutVal:Str80);
+  OutVal:Str80);                  { Out value }
 procedure GenerateMapFiles;
 procedure WriteDoorBatch;
 procedure FlushKeyBuffer;
@@ -30,8 +30,8 @@ procedure ParseRangeStr(TextStr:string; Num:byte; var Idx:byte; var Mode:byte; v
 procedure ShowProgressBar(Num:byte; Idx:byte; Amt:longint; Cost:longint); forward;
 { ParseRangeStr - Parse range string }
 procedure ParseRangeStr(TextStr:string; Num:byte; var Idx:byte; var Mode:byte; var PosX:byte);
-var Found:boolean;
- Line:Str80;
+var Found:boolean;                { Indicates a matching entry }
+ Line:Str80;                      { Current line of text }
  Buf:Str80;
 begin
  Idx:=70;
@@ -88,7 +88,7 @@ begin
 end;
 { CheckDirExists - Check direction exists }
 function CheckDirExists(TextStr:string; Num:byte):boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
  J:byte;
  K:byte;
@@ -119,7 +119,7 @@ end;
 { CheckIntRange - Check integer range }
 function CheckIntRange(TextStr:Str80):boolean;
 var I:integer;
- Line:string;
+ Line:string;                     { Current line of text }
 begin
  I:=Str_to_Int(TextStr);
  if I=0 then begin
@@ -132,8 +132,8 @@ begin
 end;
 { CheckLongRange - Check long range }
 function CheckLongRange(TextStr:Str80):boolean;
-var Amt:longint;
- Line:string;
+var Amt:longint;                  { Amount under consideration }
+ Line:string;                     { Current line of text }
 begin
  Amt:=Str_to_Long(TextStr);
  if Amt=0 then begin
@@ -290,7 +290,7 @@ end;
 { EditStringField - Edit string field }
 function EditStringField(Num:byte; Idx:byte; Mode:byte; PosX:byte; PosY:byte; Col:byte; Row:integer; TextStr:string;
  NameStr:string):string;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  SaveScreen(4);
  RTTT.FCol:=PosY;
@@ -319,7 +319,7 @@ end;
 function EditIntField(ColX:byte; RowY:byte; BoxFg:byte; BoxBg:byte; FldFg:byte; FldBg:byte;
   minval:longint; maxval:longint; Width:byte; 
   Prompt:string; deflt:longint):longint;
-var Amt2:longint;
+var Amt2:longint;                 { Amt2 }
 begin
  SaveScreen(4);
  RTTT.FCol:=FldFg;
@@ -341,7 +341,7 @@ end;
 procedure PickFromList(ColX:byte; RowY:byte; ItemCnt:byte; Items:Tarray_1_10_of_string_20_;
   BoxFg:byte; BoxBg:byte; HiFg:byte; HiBg:byte;
  var 
-  OutVal:Str80);
+  OutVal:Str80);                  { Out value }
 begin
  SaveScreen(4);
  LTTT.X:=ColX;
@@ -365,7 +365,7 @@ end;
 { ShowProgressBar - Show progress bar }
 procedure ShowProgressBar(Num:byte; Idx:byte; Amt:longint; Cost:longint);
 var I:byte;
- Factor:real;
+ Factor:real;                     { Factor }
  J:byte;
 begin
  if Cost=0 then begin
@@ -387,24 +387,24 @@ begin
 end;
 { GenerateMapFiles - Generate map files }
 procedure GenerateMapFiles;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
- Amt:longint;
- Total:longint;
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
  J:byte;
  K:byte;
- Cost:longint;
- fill10:array[1..82] of byte;
- fill62:byte;
- Rec:searchrec;
- BinFile:file;
- Idx:word;
+ Cost:longint;                    { Cost }
+ fill10:array[1..82] of byte;     { Preserve data segment spacing }
+ fill62:byte;                     { Preserve data segment spacing }
+ Rec:searchrec;                   { Record }
+ BinFile:file;                    { Bin file handle }
+ Idx:word;                        { Selected entry number }
  Num:word;
- Code:word;
+ Code:word;                       { Numeric result or status code }
  Tmp:word;
- Slot:word;
- PosX:word;
- PosY:word;
+ Slot:word;                       { Slot }
+ PosX:word;                       { Position x }
+ PosY:word;                       { Position y }
  I2:word;
  I3:word;
 begin
@@ -1041,7 +1041,7 @@ begin
 end;
 { WriteDoorBatch - Write door batch }
 procedure WriteDoorBatch;
-var Line:string;
+var Line:string;                  { Current line of text }
  Buf:string;
  I:byte;
  J:byte;
@@ -1113,7 +1113,7 @@ begin
 end;
 { FlushKeyBuffer - Flush key buffer }
 procedure FlushKeyBuffer;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ax:=3078;
  Regs.dx:=255;

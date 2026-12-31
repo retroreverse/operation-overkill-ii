@@ -23,6 +23,7 @@ procedure AnsiWriteChar(Key:char);
 implementation
 { AnsiWriteChar - Process one character through the local ANSI emulator }
 procedure AnsiWriteChar(Key:char);
+ { Advance the terminal cursor to the next tab stop. }
  procedure AnsiTab;
  var I:integer;
  begin
@@ -35,8 +36,9 @@ procedure AnsiWriteChar(Key:char);
   GotoXY(lo(I),WhereY);
   if I=1 then writeln;
  end;
+ { Move the terminal cursor back one column. }
  procedure AnsiBackspace;
- var fill0:array[1..2] of byte;
+ var fill0:array[1..2] of byte;   { Preserve data segment spacing }
  begin
   if WhereX>1 then write(#8,' ',#8)
   else if WhereY>1 then begin
@@ -45,6 +47,7 @@ procedure AnsiWriteChar(Key:char);
    GotoXY(80,WhereY-1);
   end;
  end;
+ { Process one character of the terminal output stream. }
  procedure AnsiPutChar(Ch:char);
  var I:integer;
  begin
@@ -82,16 +85,18 @@ procedure AnsiWriteChar(Key:char);
     write(Ch);
   end;
  end;
+ { Feed a string through the ANSI character handler. }
  procedure AnsiPutStr(Line:string);
  var I:integer;
  begin
   for I:=1 to length(Line) do AnsiPutChar(Line[I]);
  end;
+ { Advance to the next ANSI escape parameter. }
  function AnsiNextParam:integer;
- var Line:string;
+ var Line:string;                 { Current line of text }
   I:integer;
   J:integer;
-  Done:boolean;
+  Done:boolean;                   { Loop termination flag }
  begin
   Done:=false;
   for I:=3 to length(AnsiEscBuf) do if AnsiEscBuf[I] in ['0'..'9'] then Done:=true;

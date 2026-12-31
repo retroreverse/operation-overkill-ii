@@ -13,13 +13,13 @@ procedure RollNewAttributes; forward;
 { RollNewAttributes - Roll new attributes }
 procedure RollNewAttributes;
 var I:byte;
- fill1:byte;
- Ch:char;
- fill3:byte;
+ fill1:byte;                      { Preserve data segment spacing }
+ Ch:char;                         { Input character or menu response }
+ fill3:byte;                      { Preserve data segment spacing }
  J:byte;
  K:byte;
- Idx:byte;
- Line:Str20;
+ Idx:byte;                        { Selected entry number }
+ Line:Str20;                      { Current line of text }
 begin
  J:=RandByte(8)+14;
  K:=RandByte(8)+14;
@@ -169,15 +169,15 @@ begin
 end;
 { CreateNewCharacter - Create new character }
 procedure CreateNewCharacter;
-var fill0:array[1..44] of byte;
- Done:boolean;
+var fill0:array[1..44] of byte;   { Preserve data segment spacing }
+ Done:boolean;                    { Loop termination flag }
  I:integer;
  J:integer;
- Line:Str10;
- PlrRec:TPlayer;
+ Line:Str10;                      { Current line of text }
+ PlrRec:TPlayer;                  { Player record }
  K:integer;
- Ch:char;
- Found:boolean;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Done:=false;
  Line:=player.f52;

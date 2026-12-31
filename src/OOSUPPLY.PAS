@@ -30,7 +30,7 @@ implementation
 uses OOBASE,OONEWS,OOMOVE,OOLIB,OODISP,OODATE,OOIO,OOCOMM;
 { UseGeigerCounter - Use geiger counter }
 procedure UseGeigerCounter;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  SendCRLF;
  SendStr(AnsiColor(14));
@@ -64,11 +64,12 @@ end;
 { HealFromMedPack - Heal from med pack }
 procedure HealFromMedPack;
 var Buf:string;
- Key:char;
+ Key:char;                        { Key }
  I:byte;
- Col:byte;
- Row:byte;
+ Col:byte;                        { Col }
+ Row:byte;                        { Row }
  I2:byte;
+ { Apply a medical pack to the wounded player. }
  procedure UseMedPack(var Code:byte);
  var Tmp:byte;
  begin
@@ -187,7 +188,7 @@ end;
 { DetonateDuroplast - Detonate duroplast }
 procedure DetonateDuroplast(var Num:byte);
 var I:byte;
- Line:Str80;
+ Line:Str80;                      { Current line of text }
  J:integer;
  K:integer;
 begin
@@ -391,7 +392,7 @@ begin
 end;
 { BlowUpGroundItems - Blow up ground items }
 procedure BlowUpGroundItems;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  I:=1;
@@ -402,7 +403,7 @@ begin
 end;
 { BlastPrisonWall - Blast prison wall }
 function BlastPrisonWall:boolean;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  I:=3;
@@ -426,7 +427,7 @@ begin
 end;
 { BlastBaseWall - Blast base wall }
 function BlastBaseWall:boolean;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  I:=4;
@@ -463,8 +464,8 @@ end;
 { UseDuroplast - Use duroplast }
 function UseDuroplast:boolean;
 var I:byte;
- Ch:char;
- Found:boolean;
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  SendCRLF;
@@ -527,8 +528,8 @@ begin
 end;
 { DeployThumper - Deploy Thumper }
 procedure DeployThumper(var Num:byte);
-var Done:boolean;
- Ch:char;
+var Done:boolean;                 { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
  I:byte;
 begin
  if player.f117=1 then begin
@@ -607,7 +608,7 @@ begin
 end;
 { DescendSinkhole - Descend sinkhole }
 function DescendSinkhole:boolean;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  DescendSinkhole:=false;
@@ -656,7 +657,7 @@ begin
 end;
 { UseTransmitter - Use transmitter }
 procedure UseTransmitter;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   CheckTimeLeft;
@@ -699,7 +700,7 @@ begin
 end;
 { UseRopeClimb - Use rope climb }
 procedure UseRopeClimb;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  SendCRLF;
@@ -725,7 +726,7 @@ begin
 end;
 { UseKeyCard - Use key card }
 function UseKeyCard:boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
  J:byte;
 begin
@@ -802,8 +803,8 @@ begin
 end;
 { UseShipAccess - Use ship access }
 function UseShipAccess:boolean;
-var Found:boolean;
- Ch:char;
+var Found:boolean;                { Indicates a matching entry }
+ Ch:char;                         { Input character or menu response }
  I:byte;
 begin
  Found:=false;
@@ -837,8 +838,8 @@ begin
 end;
 { PlantLandmine - Plant landmine }
 procedure PlantLandmine;
-var Done:boolean;
- Ch:char;
+var Done:boolean;                 { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
  I:byte;
 begin
  if player.f117=1 then begin
@@ -925,12 +926,12 @@ function UseScannerField:boolean;
 var I:byte;
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
  Num:byte;
- Slot:byte;
- Line:Str20;
- Ch:char;
- Found:boolean;
+ Slot:byte;                       { Slot }
+ Line:Str20;                      { Current line of text }
+ Ch:char;                         { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  SendCRLF;
@@ -1046,9 +1047,9 @@ begin
 end;
 { UseAntiRadPill - Use anti radiation pill }
 procedure UseAntiRadPill;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  SendCRLF;
@@ -1162,8 +1163,8 @@ begin
 end;
 { UseSpecialTool - Use special tool }
 function UseSpecialTool:boolean;
-var Found:boolean;
- Ch:char;
+var Found:boolean;                { Indicates a matching entry }
+ Ch:char;                         { Input character or menu response }
  I:byte;
 begin
  Found:=false;

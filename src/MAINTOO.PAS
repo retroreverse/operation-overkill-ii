@@ -7,15 +7,15 @@ program MAINTOO;
 uses oocrt,dos,OOGLOBAL,OOFOSSIL,ASYNC,OOCOMM,OOANSI,OOIO,OODATE,OODISP,OOLIB,OOINIT,OOFAME,OOEXIT,MTCOLOR,OOMOVE,
   OOINVEN,MTPVP;
 const
- ExitTrapActive:boolean=true;
- ExitHaltCode:byte=0;
+ ExitTrapActive:boolean=true;     { Exit trap active }
+ ExitHaltCode:byte=0;             { Exit halt code }
 var
- TaskLogX:byte;
- TaskLogY:byte;
- MapAllocX:integer;
- MapAllocY:integer;
- fill0FF8:array[1..2] of byte;
- DailyMaintDue:boolean;
+ TaskLogX:byte;                   { Task log x }
+ TaskLogY:byte;                   { Task log y }
+ MapAllocX:integer;               { Map alloc x }
+ MapAllocY:integer;               { Map alloc y }
+ fill0FF8:array[1..2] of byte;    { Preserve data segment spacing }
+ DailyMaintDue:boolean;           { Daily maintenance due }
 procedure LogMaintTask(TextStr:Str80; var Num:byte; var Idx:byte); forward;
 procedure MarkTaskDone(Num:byte; Idx:byte); forward;
 procedure FindFreeBaseSlot; forward;
@@ -66,7 +66,7 @@ end;
 { FindFreeBaseSlot - Find free base slot }
 procedure FindFreeBaseSlot;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=101;
  Done:=false;
@@ -101,11 +101,11 @@ procedure RunBankInterest;
 var I:byte;
  J:byte;
  K:byte;
- Amt:longint;
- Total:longint;
- Idx:byte;
- Found:boolean;
- Ok:boolean;
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Idx:byte;                        { Selected entry number }
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  WriteGameLog('N','Storage Bank calculations');
  LogMaintTask('Storage Bank calculations',TaskLogX,TaskLogY);
@@ -289,8 +289,8 @@ begin
 end;
 { PostHydriteMessage - Post Hydrite message }
 procedure PostHydriteMessage;
-var fill0:array[1..4] of byte;
- fill4:byte;
+var fill0:array[1..4] of byte;    { Preserve data segment spacing }
+ fill4:byte;                      { Preserve data segment spacing }
  I:byte;
 begin
  LogMaintTask('Checking Hydrite transmissions',TaskLogX,TaskLogY);
@@ -324,7 +324,7 @@ end;
 procedure HydriteRaidBank;
 var I:byte;
  J:word;
- Line:Str80;
+ Line:Str80;                      { Current line of text }
 begin
  LogMaintTask('The Hydrites rush into the Storage Bank!',TaskLogX,TaskLogY);
  WriteGameLog('5','The Hydrites rush into the Storage Bank!');
@@ -346,12 +346,12 @@ begin
 end;
 { HydriteCaptureRecruit - Hydrite capture recruit }
 procedure HydriteCaptureRecruit;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
 begin
  LogMaintTask('The Hydrites are looking for a recruit to capture!',TaskLogX,TaskLogY);
  K:=RandByte(2);
@@ -455,7 +455,7 @@ procedure RunNukemMaint;
 var I:byte;
  J:byte;
  K:integer;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
  Num:integer;
 begin
  FeedNukem;
@@ -489,7 +489,7 @@ begin
 end;
 { UpdateWeatherReport - Update weather report }
 procedure UpdateWeatherReport;
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  LogMaintTask('Tracking Weather Report',TaskLogX,TaskLogY);
  WriteGameLog('N','Tracking Weather Report');
@@ -519,8 +519,8 @@ end;
 procedure TrimFrontierLog;
 var I:integer;
  J:integer;
- Rec:TRec_0_1BEE_56;
- BinFile:file of TRec_0_1BEE_56;
+ Rec:TRec_0_1BEE_56;              { Record }
+ BinFile:file of TRec_0_1BEE_56;  { Bin file handle }
 begin
  WriteGameLog('N','Resizing Frontier Log');
  LogMaintTask('Resizing Frontier Log',TaskLogX,TaskLogY);
@@ -550,6 +550,7 @@ begin
  MarkTaskDone(TaskLogX,TaskLogY);
 end;
 {$F+}
+{ Clean up when the maintenance program terminates. }
 procedure MaintExitHandler(Num:byte);
 var I:integer;
  J:integer;
@@ -751,10 +752,11 @@ begin
  end;
 end;
 {$F-}
+{ Paint the maintenance utility's status display. }
 procedure DrawMaintScreen;
 var I:byte;
  J:byte;
- Line:string[3];
+ Line:string[3];                  { Current line of text }
 begin
  ClearScreen;
  TextColor(RandByte(15));
@@ -787,7 +789,7 @@ begin
 end;
 { ParseMaintArgs - Parse maintenance command-line arguments }
 procedure ParseMaintArgs;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  if paramcount<=0 then exit;
  Line:=UpStr(paramstr(1));
@@ -831,7 +833,7 @@ begin
 end;
 { CheckDailyMaintDue - Check daily maintenance due }
 procedure CheckDailyMaintDue(var Flag:boolean);
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
 begin
  SyncSystemClock;
  GetDateTimeStr;

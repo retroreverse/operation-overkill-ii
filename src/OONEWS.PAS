@@ -26,17 +26,17 @@ begin
 end;
 { EditMessageLines - Edit message lines }
 function EditMessageLines(var Num:byte; var SlotList:Tarray_1_20_of_string_80_):boolean;
-var Ch:char;
- fill2:byte;
+var Ch:char;                      { Input character or menu response }
+ fill2:byte;                      { Preserve data segment spacing }
  I:byte;
- Line:Str80;
- Done:boolean;
- Key:char;
+ Line:Str80;                      { Current line of text }
+ Done:boolean;                    { Loop termination flag }
+ Key:char;                        { Key }
  J:integer;
  K:integer;
- fill5C:array[1..2] of byte;
- Choice:char;
- Found:boolean;
+ fill5C:array[1..2] of byte;      { Preserve data segment spacing }
+ Choice:char;                     { Choice }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  I:=0;
  Num:=1;
@@ -208,8 +208,8 @@ end;
 procedure ClearAllMessages;
 var I:byte;
  J:byte;
- BinFile:file of TMsgF;
- MsgRec:TMsgF;
+ BinFile:file of TMsgF;           { Bin file handle }
+ MsgRec:TMsgF;                    { Message record }
 begin
  SendCRLF;
  SendStr(AnsiColor(12)+'Clearing Messages..');
@@ -253,8 +253,8 @@ begin
 end;
 { DeleteCurrentMsg - Delete current message }
 procedure DeleteCurrentMsg(var Num:integer);
-var BinFile:file of TMsgF;
- fill80:array[1..1706] of byte;
+var BinFile:file of TMsgF;        { Bin file handle }
+ fill80:array[1..1706] of byte;   { Preserve data segment spacing }
  I:byte;
  J:byte;
 begin
@@ -292,12 +292,12 @@ begin
 end;
 { PostNewMessage - Post new message }
 procedure PostNewMessage(Num:byte; Ch:char);
-var Line:Str20;
- fill16:array[1..42] of byte;
+var Line:Str20;                   { Current line of text }
+ fill16:array[1..42] of byte;     { Preserve data segment spacing }
  I:byte;
- fill41:byte;
+ fill41:byte;                     { Preserve data segment spacing }
  J:byte;
- SlotList:Tarray_1_20_of_string_80_;
+ SlotList:Tarray_1_20_of_string_80_; { Slot list }
 begin
  ClearScreen;
  SendLn(AnsiColor(4)+'           [....................]');
@@ -351,10 +351,10 @@ end;
 { CommPostLoop - Communications post loop }
 procedure CommPostLoop;
 var I:integer;
- Line:string[4];
- Done:boolean;
- Ch:char;
- Key:char;
+ Line:string[4];                  { Current line of text }
+ Done:boolean;                    { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
+ Key:char;                        { Key }
 begin
  I:=TotalCommMsgs-player.f69;
  if I<0 then I:=0;

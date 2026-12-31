@@ -24,6 +24,7 @@ CODE    SEGMENT BYTE PUBLIC
         ASSUME  CS:CODE,DS:DATA
         PUBLIC  AsyncISR,AsyncGetChar,AsyncPutChar
 
+; Service UART interrupts and move characters through the port queues.
 AsyncISR PROC FAR
         push    ax
         push    bx

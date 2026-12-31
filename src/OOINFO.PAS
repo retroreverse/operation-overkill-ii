@@ -6,13 +6,35 @@
 program ooinfo;
 uses oocrt;
 type
- TRec_0_1CCD_108=record f0:string[10]; f11:char; x12:array[1..1] of byte; f13:array[1..5] of char; f18:array[1..5] of 
-  char; x23:array[1..61] of byte; f84:array[1..25] of char; f109:integer; x111:array[1..14] of byte; f125:char; 
-  x126:array[1..2] of byte; end;
- TRec_0_2E73_1B08=record f0:string[56]; f57:integer; x59:array[1..96] of byte; f155:string; x411:array[1..280] of byte; 
-  f691:byte; x692:array[1..1] of byte; f693:boolean; f694:boolean; f695:integer; x697:array[1..12] of byte; f709:byte; 
-  x710:array[1..6148] of byte; end;
- TRec_0_2E73_1C08=record f0:string[80]; f81:string[46]; end;
+ TRec_0_1CCD_108=record f0:string[10]; { +0x00 unknown }
+   f11:char; { +0x0B unknown }
+   x12:array[1..1] of byte; { +0x0C reserved span }
+   f13:array[1..5] of char; { +0x0D unknown }
+   f18:array[1..5] of { +0x12 array data }
+  char; x23:array[1..61] of byte; { +0x17 reserved span }
+   f84:array[1..25] of char; { +0x54 unknown }
+   f109:integer; { +0x6D unknown }
+   x111:array[1..14] of byte; { +0x6F reserved span }
+   f125:char;  { +0x7D unknown }
+  x126:array[1..2] of byte; { +0x7E reserved span }
+   end;
+ TRec_0_2E73_1B08=record f0:string[56]; { +0x00 unknown }
+   f57:integer; { +0x39 unknown }
+   x59:array[1..96] of byte; { +0x3B reserved span }
+   f155:string; { +0x9B unknown }
+   x411:array[1..280] of byte;  { +0x19B reserved span }
+  f691:byte; { +0x2B3 unknown }
+   x692:array[1..1] of byte; { +0x2B4 reserved span }
+   f693:boolean; { +0x2B5 unknown }
+   f694:boolean; { +0x2B6 unknown }
+   f695:integer; { +0x2B7 unknown }
+   x697:array[1..12] of byte; { +0x2B9 reserved span }
+   f709:byte;  { +0x2C5 unknown }
+  x710:array[1..6148] of byte; { +0x2C6 reserved span }
+   end;
+ TRec_0_2E73_1C08=record f0:string[80]; { +0x00 unknown }
+   f81:string[46]; { +0x51 unknown }
+   end;
  Str80=string[80];
  Str25=string[25];
 var
@@ -29,6 +51,7 @@ var
  CallerBaudRate:longint;              { Connect baud rate (0 = local mode) }
  CallerTimeLeft:integer;              { Caller minutes remaining on BBS }
  CallerAnsiFlag:char;                 { Y = ANSI graphics, N = ASCII only }
+{ Print the command line options for OOINFO. }
 procedure ShowInfoUsage;
 var Buf:string;
  I:integer;
@@ -125,7 +148,7 @@ begin
 end;
 { InfoStrToLong - Info string to long }
 function InfoStrToLong(TextStr:Str25):longint;
-var Amt:longint;
+var Amt:longint;                  { Amount under consideration }
  I:integer;
 begin
  val(TextStr,Amt,I);
@@ -134,8 +157,8 @@ begin
 end;
 { InfoPathMissing - Info path missing }
 function InfoPathMissing(TextStr:Str80):boolean;
-var TxtFile:text;
- Found:boolean;
+var TxtFile:text;                 { Text file handle }
+ Found:boolean;                   { Indicates a matching entry }
  I:byte;
  J:byte;
  Buf:Str80;
@@ -202,11 +225,11 @@ begin
 end;
 { InfoReadConfig - Info read config }
 procedure InfoReadConfig;
-var TxtFile:text;
+var TxtFile:text;                 { Text file handle }
  I:byte;
  Buf:Str80;
  TmpStr:Str80;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  IsConfigPathArg:=false;
  if paramcount<2 then InfoFatalError(1);
@@ -312,14 +335,14 @@ var Buf:string;
  I:byte;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- NameStr:Str25;
- MsgStr:Str25;
- WorkStr:string[1];
- OutStr:string[5];
+ NameStr:Str25;                   { Name text }
+ MsgStr:Str25;                    { Message text }
+ WorkStr:string[1];               { Work text }
+ OutStr:string[5];                { Out text }
  S2:Str80;
- fill19E:byte;
+ fill19E:byte;                    { Preserve data segment spacing }
 begin
  writeln('GT-Power 16.0');
  assign(DropFile,DropPath+'GTUSER.BBS');
@@ -417,10 +440,10 @@ end;
 procedure ReadPCBoardDrop;
 var Buf:string[5];
  TmpStr:string[1];
- BinFile:file of TRec_0_1CCD_108;
- Rec:TRec_0_1CCD_108;
- NameStr:Str80;
- MsgStr:string[5];
+ BinFile:file of TRec_0_1CCD_108; { Bin file handle }
+ Rec:TRec_0_1CCD_108;             { Record }
+ NameStr:Str80;                   { Name text }
+ MsgStr:string[5];                { Message text }
  I:integer;
 begin
  writeln('PC-Board 14.5');
@@ -473,7 +496,7 @@ procedure ReadDorinfoDrop(Ch:char);
 var I:byte;
  Buf:string[8];
  TmpStr:Str25;
- NameStr:Str25;
+ NameStr:Str25;                   { Name text }
  J:byte;
  K:integer;
 begin
@@ -512,10 +535,10 @@ begin
 end;
 { ReadWildcatDrop - Read wildcat drop }
 procedure ReadWildcatDrop;
-var line:byte;
- port:string[8];
- baud:Str25;
- color:string[5];
+var line:byte;                    { Line }
+ port:string[8];                  { Result from InfoTrimStr }
+ baud:Str25;                      { Baud }
+ color:string[5];                 { Color }
  I:integer;
 begin
  writeln('WildCat!');
@@ -544,12 +567,12 @@ begin
 end;
 { ReadChainTxtDrop - Read chain txt drop }
 procedure ReadChainTxtDrop;
-var line:byte;
- remote:char;
- secs:real;
- mins:longint;
- baud:string[5];
- ansi:byte;
+var line:byte;                    { Line }
+ remote:char;                     { Remote }
+ secs:real;                       { Secs }
+ mins:longint;                    { Result from round }
+ baud:string[5];                  { Baud }
+ ansi:byte;                       { ANSI }
 begin
  writeln('WWIV BBS');
  assign(DropFile,DropPath+'CHAIN.TXT');
@@ -607,15 +630,15 @@ procedure ReadGTPower15Drop;
 var I:integer;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
  Buf:Str25;
  TmpStr:Str25;
- NameStr:string[1];
- MsgStr:string[5];
- WorkStr:string[5];
- OutStr:Str80;
+ NameStr:string[1];               { Name text }
+ MsgStr:string[5];                { Message text }
+ WorkStr:string[5];               { Work text }
+ OutStr:Str80;                    { Out text }
 begin
  writeln('GT-Power 15.1');
  assign(DropFile,DropPath+'GTUSER.BBS');
@@ -722,10 +745,10 @@ begin
 end;
 { ReadSearchLightDrop - Read search light drop }
 procedure ReadSearchLightDrop;
-var fill0:array[1..62] of byte;
- Rec:TRec_0_2E73_1B08;
- BinFile:file of TRec_0_2E73_1B08;
- Data:TRec_0_2E73_1C08;
+var fill0:array[1..62] of byte;   { Preserve data segment spacing }
+ Rec:TRec_0_2E73_1B08;            { Record }
+ BinFile:file of TRec_0_2E73_1B08; { Bin file handle }
+ Data:TRec_0_2E73_1C08;           { Data }
  TmpFile:file of TRec_0_2E73_1C08;
 begin
  writeln('SearchLight BBS');

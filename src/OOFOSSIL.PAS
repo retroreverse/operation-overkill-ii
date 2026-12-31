@@ -8,7 +8,7 @@ interface
 uses oocrt,dos,OOGLOBAL;
 var
  FossilPort:integer;                  { 0-based COM port passed to INT 14h }
- fill18A4:Tarray_1_20_of_byte;
+ fill18A4:Tarray_1_20_of_byte;    { Preserve data segment spacing }
 procedure FossilSendChar(Ch:char);
 function FossilReadChar(var Ch:char):byte;
 function FossilCarrier:boolean;
@@ -20,7 +20,7 @@ procedure FossilSetBaud(Num:integer);
 implementation
 { FossilSendChar - Transmit one character via FOSSIL INT 14h }
 procedure FossilSendChar(Ch:char);
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.al:=ord(Ch);
  Regs.dx:=FossilPort;
@@ -29,7 +29,7 @@ begin
 end;
 { FossilReadChar - Read one character from FOSSIL receive buffer if available }
 function FossilReadChar(var Ch:char):byte;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Ch:=#0;
  Regs.ah:=3;
@@ -46,7 +46,7 @@ begin
 end;
 { FossilCarrier - Return true if FOSSIL reports carrier detect (DCD) }
 function FossilCarrier:boolean;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=3;
  Regs.dx:=FossilPort;
@@ -56,7 +56,7 @@ begin
 end;
 { FossilCharAvail - Return true if FOSSIL receive buffer has data waiting }
 function FossilCharAvail:boolean;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=3;
  Regs.dx:=FossilPort;
@@ -66,7 +66,7 @@ begin
 end;
 { FossilInit - Initialize FOSSIL driver on FossilPort }
 function FossilInit:boolean;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=4;
  Regs.bx:=0;
@@ -77,7 +77,7 @@ begin
 end;
 { FossilDeInit - Shut down FOSSIL driver on FossilPort }
 procedure FossilDeInit;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=5;
  Regs.dx:=FossilPort;
@@ -85,7 +85,7 @@ begin
 end;
 { FossilFlush - Wait for FOSSIL transmit buffer to drain }
 procedure FossilFlush;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=8;
  Regs.dx:=FossilPort;
@@ -93,7 +93,7 @@ begin
 end;
 { FossilSetBaud - Configure FOSSIL port baud rate (8N1) }
 procedure FossilSetBaud(Num:integer);
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ah:=0;
  Regs.al:=3;

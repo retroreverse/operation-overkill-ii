@@ -35,10 +35,10 @@ uses oocrt,dos,overlay,OOGLOBAL,OOFOSSIL,ASYNC,OOCOMM,OOANSI,OOIO,OODATE,OODISP,
 {$O OOINIT}
 {$F-}
 const
- ExitTrapActive:boolean=true;
- ExitHaltCode:byte=0;
+ ExitTrapActive:boolean=true;     { Exit trap active }
+ ExitHaltCode:byte=0;             { Exit halt code }
 var
- BaseAlarmTriggered:boolean;
+ BaseAlarmTriggered:boolean;      { Base alarm triggered }
 {$F+}procedure GameExitHandler(Num:byte); forward; {$F-}
 procedure StartCombatEncounter; forward;
 procedure ShowEncounterIntro(Num:byte); forward;
@@ -69,6 +69,7 @@ procedure MainGameLoop; forward;
 procedure ParseGameArgs; forward;
 procedure LoadSoundConfig; forward;
 {$F+}
+{ Run the game's termination cleanup. }
 procedure GameExitHandler(Num:byte);
 var I:integer;
  J:integer;
@@ -270,8 +271,9 @@ begin
  end;
 end;
 {$F-}
+{ Set up the combatants and begin the encounter. }
 procedure StartCombatEncounter;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  CombatEnded:=false;
@@ -353,7 +355,7 @@ begin
 end;
 { ShowEncounterIntro - Show encounter intro }
 procedure ShowEncounterIntro(Num:byte);
-var Line:Str2;
+var Line:Str2;                    { Current line of text }
 begin
  SetGenderPronouns(player2.f66);
  SendCRLF;
@@ -408,7 +410,7 @@ end;
 { PromptCombatChallenge - Prompt combat challenge }
 function PromptCombatChallenge(var Flag:boolean):boolean;
 var I:integer;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
 begin
  PromptCombatChallenge:=false;
  if player.f122[1]<=0 then exit;
@@ -464,8 +466,8 @@ begin
 end;
 { UseEquipmentMenu - Use equipment menu }
 procedure UseEquipmentMenu;
-var Ch:char;
- Line:Str20;
+var Ch:char;                      { Input character or menu response }
+ Line:Str20;                      { Current line of text }
  I:byte;
  J:byte;
  K:byte;
@@ -669,10 +671,10 @@ end;
 { ViewRecruitInfo - View recruit info }
 procedure ViewRecruitInfo;
 var I:byte;
- Line:Str20;
- Ch:char;
- Key:char;
- Found:boolean;
+ Line:Str20;                      { Current line of text }
+ Ch:char;                         { Input character or menu response }
+ Key:char;                        { Key }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Line:='';
  if player.f117=0 then SelectPlayer(2,Line)
@@ -793,7 +795,7 @@ begin
 end;
 { BaseRadioLoop - Base radio loop }
 procedure BaseRadioLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -833,8 +835,8 @@ begin
 end;
 { BaseTechLoop - Base tech loop }
 procedure BaseTechLoop;
-var Ch:char;
- Found:boolean;
+var Ch:char;                      { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=true;
  if ((player.f0=bases[CurBaseIdx].f32) or CombineSkills(player.f176,bases[CurBaseIdx].f54)) and ((player.f176>0) or (
@@ -886,7 +888,7 @@ begin
 end;
 { BaseBarracksLoop - Base barracks loop }
 procedure BaseBarracksLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -920,7 +922,7 @@ begin
 end;
 { BaseStorageLoop - Base storage loop }
 procedure BaseStorageLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -943,7 +945,7 @@ begin
 end;
 { BaseControlLoop - Base control loop }
 procedure BaseControlLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -963,10 +965,10 @@ begin
 end;
 { RunBaseLoop - Run base loop }
 procedure RunBaseLoop;
-var Ch:char;
- fill1:byte;
- fill2:byte;
- Found:boolean;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:byte;                      { Preserve data segment spacing }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  LoadBaseStorage;
  FindEmptyItemSlot;
@@ -1007,13 +1009,13 @@ begin
 end;
 { RunMissileLaunch - Run missile launch }
 procedure RunMissileLaunch;
-var Ch:char;
- SlotList:Tarray_1_5_of_byte;
- Found:boolean;
+var Ch:char;                      { Input character or menu response }
+ SlotList:Tarray_1_5_of_byte;     { Slot list }
+ Found:boolean;                   { Indicates a matching entry }
  I:byte;
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
  Num:byte;
 begin
  SendCRLF;
@@ -1112,7 +1114,7 @@ begin
 end;
 { ZFrameComputerMenu - Z frame computer menu }
 procedure ZFrameComputerMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
  J:byte;
 begin
@@ -1158,10 +1160,10 @@ begin
 end;
 { RunMissileSiloLoop - Run missile silo loop }
 procedure RunMissileSiloLoop;
-var Ch:char;
- fill1:byte;
- fill2:byte;
- Found:boolean;
+var Ch:char;                      { Input character or menu response }
+ fill1:byte;                      { Preserve data segment spacing }
+ fill2:byte;                      { Preserve data segment spacing }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  repeat
   TermLineFlags[5]:=0;
@@ -1213,9 +1215,9 @@ end;
 { InvestigateCamp - Investigate camp }
 procedure InvestigateCamp;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:byte;
- fill3:byte;
+ fill3:byte;                      { Preserve data segment spacing }
 begin
  if player.f64 and ((player.f117=1) or (player.f117=4)) then begin
   MarkTermLines(9,TermCursorRow);
@@ -1375,10 +1377,10 @@ end;
 procedure EnterNearbyBase;
 var I:byte;
  J:byte;
- Found:boolean;
- Ok:boolean;
- Ch:char;
- Line:Str20;
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
+ Ch:char;                         { Input character or menu response }
+ Line:Str20;                      { Current line of text }
 begin
  CurBaseIdx:=0;
  if player.f64 then SendStr(AnsiGotoXY(1,TermCursorRow));
@@ -1553,12 +1555,12 @@ begin
 end;
 { RunWastelandLoop - Run wasteland loop }
 procedure RunWastelandLoop;
-var Found:boolean;
- fill1:byte;
- Ch:char;
- Ok:boolean;
+var Found:boolean;                { Indicates a matching entry }
+ fill1:byte;                      { Preserve data segment spacing }
+ Ch:char;                         { Input character or menu response }
+ Ok:boolean;                      { Result of the current operation }
  I:byte;
- Rec:set of char;
+ Rec:set of char;                 { Record }
 begin
  I:=0;
  Ok:=false;
@@ -1694,7 +1696,7 @@ begin
 end;
 { RunCommPostLoop - Run communications post loop }
 procedure RunCommPostLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   CheckTimeLeft;
@@ -1722,7 +1724,7 @@ begin
 end;
 { RunBarracksLoop - Run barracks loop }
 procedure RunBarracksLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   CheckTimeLeft;
@@ -1749,7 +1751,7 @@ begin
 end;
 { VisitGateGuard - Visit gate guard }
 procedure VisitGateGuard;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  ClearScreen;
  seek(f_player,0);
@@ -1821,9 +1823,9 @@ begin
 end;
 { RunHeadquartersLoop - Run headquarters loop }
 procedure RunHeadquartersLoop(var Done:boolean);
-var Ch:char;
- Key:char;
- Choice:char;
+var Ch:char;                      { Input character or menu response }
+ Key:char;                        { Key }
+ Choice:char;                     { Choice }
 begin
  LeavingComplex:=false;
  repeat
@@ -1871,9 +1873,9 @@ begin
 end;
 { RunComplexLoop - Run complex loop }
 procedure RunComplexLoop;
-var Ch:char;
- Key:char;
- Done:boolean;
+var Ch:char;                      { Input character or menu response }
+ Key:char;                        { Key }
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  if GameOverFlag then exit;
@@ -1923,11 +1925,11 @@ begin
 end;
 { RunPrisonLoop - Run prison loop }
 procedure RunPrisonLoop;
-var Ch:char;
- Key:char;
+var Ch:char;                      { Input character or menu response }
+ Key:char;                        { Key }
  I:byte;
  J:byte;
- fill4:byte;
+ fill4:byte;                      { Preserve data segment spacing }
 begin
  CalcHitChance(15,I,J);
  ClearScreen;
@@ -2017,9 +2019,9 @@ begin
 end;
 { RunAfbLoop - Run AFB loop }
 procedure RunAfbLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:integer;
- Key:char;
+ Key:char;                        { Key }
  J:byte;
 begin
  Key:='Z';
@@ -2116,12 +2118,12 @@ begin
 end;
 { RunTransportShipLoop - Run transport ship loop }
 procedure RunTransportShipLoop;
-var SlotList:Tarray_1_4_of_byte;
- ItemList:Tarray_0_4_of_boolean;
+var SlotList:Tarray_1_4_of_byte;  { Slot list }
+ ItemList:Tarray_0_4_of_boolean;  { Item list }
  I:byte;
  J:byte;
- Found:boolean;
- Ok:boolean;
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  for I:=0 to 4 do ItemList[I]:=true;
  ShuffleShipDoors(SlotList);
@@ -2413,7 +2415,7 @@ begin
 end;
 { ParseGameArgs - Parse game command-line arguments }
 procedure ParseGameArgs;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  if paramcount<=0 then exit;
  Line:=UpStr(paramstr(1));
@@ -2432,7 +2434,7 @@ end;
 procedure LoadSoundConfig;
 var I:integer;
  J:byte;
- Line:string[4];
+ Line:string[4];                  { Current line of text }
 begin
  assign(WorkTextFile,'SOUNDPKG.CFG');
  {$I-}reset(WorkTextFile){$I+};

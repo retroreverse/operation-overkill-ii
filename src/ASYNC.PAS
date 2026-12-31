@@ -19,21 +19,21 @@ var
  OutTail:array[1..4] of word;         { Transmit ring buffer tail indices }
  InSize:array[1..4] of integer;       { Receive buffer capacities }
  OutSize:array[1..4] of integer;      { Transmit buffer capacities }
- RtsOnAt:array[1..4] of integer;
- RtsOffAt:array[1..4] of integer;
- StartChar:Tarray_1_4_of_byte;
- StopChar:Tarray_1_4_of_byte;
- AsyFlags:Tarray_1_4_of_byte;
- HandShake:Tarray_1_4_of_byte;
- AsyncReserved:Tarray_1_4_of_byte;
+ RtsOnAt:array[1..4] of integer;  { Receive queue threshold for asserting RTS }
+ RtsOffAt:array[1..4] of integer; { Receive queue threshold for dropping RTS }
+ StartChar:Tarray_1_4_of_byte;    { Character that resumes serial output }
+ StopChar:Tarray_1_4_of_byte;     { Character that suspends serial output }
+ AsyFlags:Tarray_1_4_of_byte;     { Asy flags }
+ HandShake:Tarray_1_4_of_byte;    { Hand shake }
+ AsyncReserved:Tarray_1_4_of_byte; { Async reserved }
  PortOpen:Tarray_1_4_of_byte;         { Non-zero when port is currently open }
- fill1882:array[1..2] of byte;
+ fill1882:array[1..2] of byte;    { Preserve data segment spacing }
  ModemStatPort:integer;               { UART Modem Status Register I/O port }
  SavedIER:byte;                       { Saved UART Interrupt Enable Register }
  SavedMCR:byte;                       { Saved UART Modem Control Register }
- OutCount:array[1..4] of integer;
+ OutCount:array[1..4] of integer; { Out count }
  OldVector:array[1..4] of pointer;    { Saved BIOS/DOS IRQ interrupt vectors }
- InitPortIdx:byte;
+ InitPortIdx:byte;                { Index into the initial port list }
 function AsyncCarrier(Num:byte):boolean;
 procedure AsyncPurgeBuf(Num:byte; Key:char);
 function AsyncBufCount(Num:byte; Key:char):integer;
@@ -91,7 +91,7 @@ begin
 end;
 { AsyncWaitFlush - Wait until ASYNC transmit buffer is empty }
 procedure AsyncWaitFlush(Num:byte);
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
 begin
  if (Num<1) or ((Num>MaxPorts) or (PortOpen[Num]=0)) then begin end
  else
@@ -102,14 +102,14 @@ begin
 end;
 { AsyncSetParams - Program UART baud rate, data bits, parity, and stop bits }
 procedure AsyncSetParams(Num:byte; Amt:longint; Idx:byte; Key:char; Mode:byte);
-var Factor:real;
+var Factor:real;                  { Factor }
  I:integer;
  J:integer;
  K:byte;
- Code:byte;
+ Code:byte;                       { Numeric result or status code }
  Tmp:byte;
- Slot:byte;
- PosX:byte;
+ Slot:byte;                       { Slot }
+ PosX:byte;                       { Position x }
 begin
  if (Num<1) or ((Num>4) or (PortOpen[Num]=0)) then exit;
  asm cli end;
@@ -150,7 +150,7 @@ begin
 end;
 { AsyncOpenPort - Install serial IRQ handler and allocate ring buffers }
 function AsyncOpenPort(Num:byte; Idx:integer; Mode:integer):boolean;
-var BufPtr:pointer;
+var BufPtr:pointer;               { Pointer to the buffer record }
  I:integer;
  J:byte;
  K:byte;
@@ -186,7 +186,7 @@ begin
 end;
 { AsyncClosePort - Restore IRQ vector and free ring buffers for a COM port }
 procedure AsyncClosePort(Num:byte);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:integer;
  K:word;

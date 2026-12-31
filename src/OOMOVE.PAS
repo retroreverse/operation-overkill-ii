@@ -152,7 +152,7 @@ begin
 end;
 { RandomStepPos - Random step position }
 procedure RandomStepPos(var Num:byte; var Idx:byte; Flag:boolean);
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  randomize;
  Ch:='5';
@@ -206,7 +206,8 @@ begin
 end;
 { CheckCompassDir - Check compass direction }
 procedure CheckCompassDir;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
+ { List the directions open from the current location. }
  function ShowAvailableExits(K:byte; Code:byte):boolean;
  begin
   if (map[K][Code]^<>#1) and ((map[K][Code]^<>'c') and (map[K][Code]^<>#16)) then ShowAvailableExits:=true

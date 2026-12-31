@@ -15,7 +15,7 @@ implementation
 uses OOLIB,OODISP,OODATE,OOIO;
 { ShuffleShipDoors - Shuffle ship doors }
 procedure ShuffleShipDoors(var SlotList:Tarray_1_4_of_byte);
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
  J:byte;
  K:byte;
@@ -36,8 +36,8 @@ begin
 end;
 { ShowShipArrival - Show ship arrival }
 procedure ShowShipArrival(var Flag:boolean);
-var Amt:longint;
- Ch:char;
+var Amt:longint;                  { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
 begin
  Flag:=false;
  if not r_r65.f0 then exit;
@@ -108,7 +108,7 @@ end;
 { EnterShipDeckRoom - Enter ship deck room }
 procedure EnterShipDeckRoom(Num:byte; Idx:byte);
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  ClearScreen;
  case Num of
@@ -478,9 +478,9 @@ begin
 end;
 { PromptShipDoor - Prompt ship door }
 procedure PromptShipDoor(var Num:byte; SlotList:Tarray_1_4_of_byte; ItemList:Tarray_0_4_of_boolean);
-var fill6:byte;
- Ch:char;
- fill8:array[1..44] of byte;
+var fill6:byte;                   { Preserve data segment spacing }
+ Ch:char;                         { Input character or menu response }
+ fill8:array[1..44] of byte;      { Preserve data segment spacing }
 begin
  if player.f122[1]<=0 then exit;
  repeat

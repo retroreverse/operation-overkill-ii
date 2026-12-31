@@ -44,8 +44,8 @@ end;
 { CheckBaseDefenses - Check base defenses }
 function CheckBaseDefenses(Num:byte; Idx:byte; Mode:byte):boolean;
 var I:byte;
- fill2:array[1..44] of byte;
- Done:boolean;
+ fill2:array[1..44] of byte;      { Preserve data segment spacing }
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=0;
  Done:=false;
@@ -61,12 +61,12 @@ end;
 { TriggerBaseAlarm - Trigger base alarm }
 procedure TriggerBaseAlarm;
 var I:integer;
- Found:boolean;
- Ok:boolean;
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
  J:byte;
- fill5:byte;
+ fill5:byte;                      { Preserve data segment spacing }
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
 begin
  Found:=75-player.f85>RandByte(100);
  WriteGameLog('B','$*************************************************************************');
@@ -199,7 +199,7 @@ end;
 { BaseNameInUse - Base name in use }
 function BaseNameInUse(TextStr:Str20):boolean;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  I:=0;
@@ -259,9 +259,9 @@ begin
 end;
 { VisitBaseSilo - Visit base silo }
 procedure VisitBaseSilo;
-var Line:Str20;
- Found:boolean;
- Ch:char;
+var Line:Str20;                   { Current line of text }
+ Found:boolean;                   { Indicates a matching entry }
+ Ch:char;                         { Input character or menu response }
 begin
  ShowBaseRoster(Found,true);
  SendCRLF;
@@ -303,7 +303,7 @@ begin
 end;
 { LogoffFromBase - Logoff from base }
 procedure LogoffFromBase;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  SendCRLF;
  SendStr(AnsiColor(15)+'Ready to logoff?  é ');
@@ -324,7 +324,7 @@ begin
 end;
 { ViewBaseLog - View base log }
 procedure ViewBaseLog;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  if not FileExistsDisp(DataPath+BaseLogFile) then ShowAlert('The base log has recently been wiped.')
  else begin
@@ -345,9 +345,9 @@ begin
 end;
 { UseBaseDecon - Use base decontamination }
 procedure UseBaseDecon;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
 begin
  ClearScreen;
  SendLn(AnsiColor(15)+'[ Decontamination Chamber ]');
@@ -397,7 +397,7 @@ end;
 procedure UseBaseTelepod;
 var I:byte;
  J:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
 begin
  repeat
   CheckTimeLeft;
@@ -429,7 +429,7 @@ begin
 end;
 { SelfDestructBase - Self destruct base }
 procedure SelfDestructBase;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  if player.f0<>bases[CurBaseIdx].f32 then begin
@@ -548,14 +548,14 @@ end;
 { BaseSecurityMenu - Base security menu }
 procedure BaseSecurityMenu;
 var I:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Ch:char;
- Amt:longint;
- Total:longint;
- Cost:longint;
+ Ch:char;                         { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Cost:longint;                    { Cost }
  J:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  repeat
   CheckTimeLeft;
@@ -852,7 +852,7 @@ begin
 end;
 { PromptBaseAccess - Prompt base access }
 procedure PromptBaseAccess(var Flag:boolean);
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
 begin
  Flag:=false;
  SendCRLF;
@@ -908,8 +908,8 @@ begin
 end;
 { ShowBaseGreeting - Show base greeting }
 procedure ShowBaseGreeting;
-var Line:Str20;
- Ch:char;
+var Line:Str20;                   { Current line of text }
+ Ch:char;                         { Input character or menu response }
 begin
  Ch:='?';
  if bases[CurBaseIdx].f54>0 then begin
@@ -960,9 +960,9 @@ end;
 { LoadBaseStorage - Load base storage }
 procedure LoadBaseStorage;
 var I:integer;
- Line:string[12];
- fill10:array[1..254] of byte;
- fill10E:byte;
+ Line:string[12];                 { Current line of text }
+ fill10:array[1..254] of byte;    { Preserve data segment spacing }
+ fill10E:byte;                    { Preserve data segment spacing }
 begin
  Line:='BASE'+IntToStr(CurBaseIdx)+'.OO';
  if Line=BaseBinFile then exit;
@@ -994,9 +994,10 @@ begin
 end;
 { CheckTelepodTarget - Check telepod target }
 procedure CheckTelepodTarget(TmpStr:Str20; Num:byte; Idx:byte; Mode:byte; PosX:byte);
-var Row:byte;
+var Row:byte;                     { Row }
  I2:byte;
  I3:byte;
+ { Count the telepods at the base. }
  procedure CountBaseTelepods(var Col:byte);
  begin
   inc(Col);
@@ -1030,8 +1031,8 @@ procedure AnimateTeleport;
 var I:byte;
  J:byte;
  K:byte;
- Idx:byte;
- Line:Str20;
+ Idx:byte;                        { Selected entry number }
+ Line:Str20;                      { Current line of text }
 begin
  Line:='TELEPORTING';
  I:=0;
@@ -1073,14 +1074,14 @@ procedure SelectTelepodDest;
 var I:integer;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- Code:integer;
- Line:Str20;
+ Code:integer;                    { Numeric result or status code }
+ Line:Str20;                      { Current line of text }
  Tmp:integer;
- Slot:integer;
- PosX:integer;
- Found:boolean;
+ Slot:integer;                    { Slot }
+ PosX:integer;                    { Position x }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  K:=0;
  Found:=false;
@@ -1299,9 +1300,9 @@ end;
 { ConstructNewBase - Construct new base }
 procedure ConstructNewBase;
 var I:byte;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
  Buf:Str20;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  SendCRLF;
  SendStr(AnsiColor(13)+'Constructing Base '+AnsiColor(5));

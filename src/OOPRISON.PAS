@@ -51,8 +51,8 @@ function PickPrisonLock(Num:byte):boolean;
 var I:byte;
  J:byte;
  K:integer;
- Found:boolean;
- Ok:boolean;
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  Found:=false;
  if player.f117=3 then begin

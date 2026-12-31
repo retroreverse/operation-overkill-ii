@@ -17,9 +17,9 @@ uses OOLIB,OOIO;
 procedure UpgradeGateGuard(var PlrRec:TPlayer);
 var I:byte;
  J:byte;
- Amt:longint;
- Total:longint;
- Ch:char;
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Ch:char;                         { Input character or menu response }
 begin
  ClearScreen;
  SendLn(AnsiColor(11)+'The Gate Guard is currently a '+PlrRec.f21+' model.');
@@ -95,8 +95,8 @@ end;
 { BuyNewGateGuard - Buy new gate guard }
 procedure BuyNewGateGuard(var PlrRec:TPlayer);
 var I:byte;
- Ch:char;
- Amt:longint;
+ Ch:char;                         { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
  J:byte;
 begin
  ClearScreen;

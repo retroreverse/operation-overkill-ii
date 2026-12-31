@@ -280,8 +280,8 @@ procedure SetupMainLoop; forward;
 { DrawMenuItem - Draw menu item }
 procedure DrawMenuItem(Flag:boolean; TextStr:Str80; Num:byte; Idx:byte; Mode:byte; PosX:byte; PosY:byte; Col:byte);
 var I:byte;
- fill53:byte;
- fill54:array[1..80] of byte;
+ fill53:byte;                     { Preserve data segment spacing }
+ fill54:array[1..80] of byte;     { Preserve data segment spacing }
 begin
  GotoXY(Mode,PosX+PosY);
  TextColor(Num);
@@ -300,11 +300,11 @@ procedure RunMenuLoop(Num:byte; var Idx:byte);
 var I:byte;
  J:byte;
  K:byte;
- Code:byte;
+ Code:byte;                       { Numeric result or status code }
  Tmp:byte;
- Found:boolean;
- Ch:char;
- Line:Str80;
+ Found:boolean;                   { Indicates a matching entry }
+ Ch:char;                         { Input character or menu response }
+ Line:Str80;                      { Current line of text }
 begin
  with menus[Num] do begin
   if x+width+valwidth>80 then Idx:=100;
@@ -381,9 +381,9 @@ end;
 { EditSystemConfig - Edit system config }
 procedure EditSystemConfig;
 var I:byte;
- Line:Str80;
- Found:boolean;
- Amt:longint;
+ Line:Str80;                      { Current line of text }
+ Found:boolean;                   { Indicates a matching entry }
+ Amt:longint;                     { Amount under consideration }
 begin
  SaveScreen(3);
  I:=0;
@@ -604,17 +604,17 @@ end;
 { EditGameConfig - Edit game config }
 procedure EditGameConfig;
 var I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  J:integer;
- Line:string;
+ Line:string;                     { Current line of text }
  Buf:string[20];
  TmpStr:string[20];
- Done:boolean;
- Found:boolean;
+ Done:boolean;                    { Loop termination flag }
+ Found:boolean;                   { Indicates a matching entry }
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- Code:integer;
+ Code:integer;                    { Numeric result or status code }
 begin
  SaveScreen(3);
  I:=0;
@@ -779,7 +779,7 @@ end;
 { EditUtilitiesMenu - Edit utilities menu }
 procedure EditUtilitiesMenu;
 var I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
 begin
  SaveScreen(3);
  I:=0;
@@ -845,11 +845,12 @@ begin
 end;
 { DrawSetupTitle - Draw setup title }
 procedure DrawSetupTitle;
-var scr:pointer;
- vseg:word;
- Slot:byte;
+var scr:pointer;                  { Result from ptr }
+ vseg:word;                       { Video memory segment }
+ Slot:byte;                       { Slot }
+ { Check whether the active display is monochrome. }
  function IsMonoDisplay:boolean;
- var Regs:registers;
+ var Regs:registers;              { Regs }
  begin
   Intr(17,Regs);
   if Regs.ax and 48=48 then IsMonoDisplay:=true

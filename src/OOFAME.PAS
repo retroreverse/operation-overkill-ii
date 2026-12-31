@@ -25,7 +25,7 @@ procedure CheckPowerWealthRec(Flag:boolean; SlotList:Tarray_1_100_of_TRank); for
 { ShowAllTimeFame - Show all time Hall of Fame }
 procedure ShowAllTimeFame;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  assign(f_r1022,DataPath+famefn);
  reset(f_r1022);
@@ -77,13 +77,13 @@ begin
 end;
 { BuildRankList - Build rank list }
 procedure BuildRankList(Num:byte; var SlotList:Tarray_1_100_of_TRank);
-var fill0:byte;
+var fill0:byte;                   { Preserve data segment spacing }
  I:byte;
  J:byte;
  K:byte;
- Factor:real;
- Rate:real;
- Amt:longint;
+ Factor:real;                     { Factor }
+ Rate:real;                       { Rate }
+ Amt:longint;                     { Amount under consideration }
 begin
  for J:=1 to TotalPlayers do begin
   seek(f_player,J);
@@ -167,7 +167,7 @@ end;
 procedure SortRankList(var SlotList:Tarray_1_100_of_TRank);
 var I:integer;
  J:integer;
- Rec:TRank;
+ Rec:TRank;                       { Record }
 begin
  for I:=2 to TotalPlayers do begin
   Rec:=SlotList[I];
@@ -195,7 +195,7 @@ begin
 end;
 { PrintRankHeader - Print rank header }
 procedure PrintRankHeader(Num:byte);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Found:=AnsiEnabled;
  if Num=1 then AnsiEnabled:=false
@@ -224,7 +224,7 @@ begin
 end;
 { OutputRankTable - Output rank table }
 procedure OutputRankTable(SlotList:Tarray_1_100_of_TRank; Num:byte; Idx:byte);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:integer;
 begin
@@ -335,9 +335,9 @@ begin
 end;
 { OutputTopWinners - Output top winners }
 procedure OutputTopWinners(SlotList:Tarray_1_10_of_TBest; Num:byte);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
- Ok:boolean;
+ Ok:boolean;                      { Result of the current operation }
  J:byte;
 begin
  if Num<>2 then begin
@@ -374,14 +374,14 @@ begin
 end;
 { UpdateFameRecords - Update Hall of Fame records }
 procedure UpdateFameRecords(SlotList:Tarray_1_100_of_TRank; Num:byte);
-var Rec:TBest;
+var Rec:TBest;                    { Record }
  I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  J:integer;
  K:integer;
- Idx:integer;
- Slot:integer;
- ItemList:Tarray_1_10_of_TBest;
+ Idx:integer;                     { Selected entry number }
+ Slot:integer;                    { Slot }
+ ItemList:Tarray_1_10_of_TBest;   { Item list }
 begin
  I:=0;
  for Slot:=1 to 10 do begin
@@ -479,8 +479,8 @@ begin
 end;
 { ExportTopTenFiles - Export top 10 files }
 procedure ExportTopTenFiles;
-var SlotList:Tarray_1_100_of_TRank;
- fillA28:byte;
+var SlotList:Tarray_1_100_of_TRank; { Slot list }
+ fillA28:byte;                    { Preserve data segment spacing }
 begin
  if (AsciiScorePath='NONE') and (AnsiScorePath='NONE') then exit;
  GetDateTimeStr;
@@ -512,10 +512,10 @@ end;
 { GetTopPlayerName - Get top player name }
 procedure GetTopPlayerName(var TextStr:Str20);
 var I:byte;
- Amt:longint;
- Factor:real;
- Rate:real;
- SlotList:Tarray_1_100_of_TRank;
+ Amt:longint;                     { Amount under consideration }
+ Factor:real;                     { Factor }
+ Rate:real;                       { Rate }
+ SlotList:Tarray_1_100_of_TRank;  { Slot list }
 begin
  for I:=1 to TotalPlayers do begin
   SlotList[I].name:='';
@@ -551,9 +551,9 @@ begin
 end;
 { HallOfFameMenu - Hall of Hall of Fame menu }
 procedure HallOfFameMenu;
-var SlotList:Tarray_1_100_of_TRank;
- fillA28:array[1..2] of byte;
- Ch:char;
+var SlotList:Tarray_1_100_of_TRank; { Slot list }
+ fillA28:array[1..2] of byte;     { Preserve data segment spacing }
+ Ch:char;                         { Input character or menu response }
 begin
  repeat
   ClearScreen;

@@ -26,8 +26,8 @@ begin
 end;
 { PromptFinalSwitch - Prompt final switch }
 function PromptFinalSwitch:boolean;
-var Ch:char;
- Found:boolean;
+var Ch:char;                      { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  SendCRLF;

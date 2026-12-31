@@ -30,11 +30,11 @@ procedure ShowTerrainHazard(Num:byte); forward;
 procedure ContractDisease(Num:byte); forward;
 { BorrowOrStealCrystals - Borrow or steal crystals }
 function BorrowOrStealCrystals(Num:byte; Amt:longint):boolean;
-var fill1:byte;
+var fill1:byte;                   { Preserve data segment spacing }
  I:byte;
- Factor:real;
- Found:boolean;
- Ok:boolean;
+ Factor:real;                     { Factor }
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  Ok:=false;
  Found:=false;
@@ -133,13 +133,13 @@ end;
 { BorrowOrStealItem - Borrow or steal item }
 procedure BorrowOrStealItem(var Ch:char);
 var I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  J:byte;
- Done:boolean;
- Factor:real;
- Key:char;
- SlotList:Tarray_1_20_of_byte;
- Line:Str80;
+ Done:boolean;                    { Loop termination flag }
+ Factor:real;                     { Factor }
+ Key:char;                        { Key }
+ SlotList:Tarray_1_20_of_byte;    { Slot list }
+ Line:Str80;                      { Current line of text }
 begin
  J:=0;
  for I:=1 to 20 do SlotList[I]:=0;
@@ -350,8 +350,8 @@ end;
 { MonsterAmbushDamage - Monster ambush damage }
 procedure MonsterAmbushDamage(Num:byte);
 var I:byte;
- fill1:byte;
- Done:boolean;
+ fill1:byte;                      { Preserve data segment spacing }
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  if player.f64 then SendStr(AnsiGotoXY(1,TermCursorRow));
@@ -437,7 +437,7 @@ begin
 end;
 { MoveRoamingEntity - Move roaming entity }
 procedure MoveRoamingEntity(Flag:boolean; var PosRec:TPos);
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  if Flag then begin
   RandomStepPos(PosRec.x,PosRec.y,false);
@@ -525,8 +525,8 @@ end;
 { TriggerThumperEvent - Trigger Thumper event }
 procedure TriggerThumperEvent;
 var I:byte;
- Done:boolean;
- Ch:char;
+ Done:boolean;                    { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
 begin
  Done:=false;
  if player.f64 then SendStr(AnsiGotoXY(1,TermCursorRow));
@@ -791,7 +791,7 @@ end;
 { CheckStormWeather - Check storm weather }
 procedure CheckStormWeather;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  GetDayIndex(I);
  if player.f115<StormMinX then exit;
@@ -1052,7 +1052,7 @@ end;
 { DescribeCurrentTile - Describe current tile }
 procedure DescribeCurrentTile(var Num:byte; Flag:boolean);
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  if player.f64 then begin
   if Flag then
@@ -1203,7 +1203,7 @@ end;
 { ShowNearbyCamps - Show nearby camps }
 procedure ShowNearbyCamps;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=true;
  TermLineFlags[5]:=0;
@@ -1226,8 +1226,8 @@ end;
 { ShowNearbyNotice - Show nearby notice }
 procedure ShowNearbyNotice;
 var I:integer;
- Done:boolean;
- Found:boolean;
+ Done:boolean;                    { Loop termination flag }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Done:=false;
  Found:=false;
@@ -1345,7 +1345,7 @@ begin
 end;
 { RunRandomEvent - Run random event }
 procedure RunRandomEvent;
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  CheckLowHealthWarn(6,true);
  if player.f85<=3 then exit;
@@ -1410,21 +1410,21 @@ procedure MeetWastelandTrader;
 var I:byte;
  J:byte;
  K:byte;
- Done:boolean;
- Idx:byte;
- fill5:byte;
- Slot:byte;
- Ch:char;
- Key:char;
- Found:boolean;
- Ok:boolean;
- Line:Str20;
- fill20:byte;
- Finished:boolean;
- Valid:boolean;
- Flag:boolean;
- Done2:boolean;
- SlotList:array[1..1] of byte;
+ Done:boolean;                    { Loop termination flag }
+ Idx:byte;                        { Selected entry number }
+ fill5:byte;                      { Preserve data segment spacing }
+ Slot:byte;                       { Slot }
+ Ch:char;                         { Input character or menu response }
+ Key:char;                        { Key }
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
+ Line:Str20;                      { Current line of text }
+ fill20:byte;                     { Preserve data segment spacing }
+ Finished:boolean;                { Finished }
+ Valid:boolean;                   { Valid }
+ Flag:boolean;                    { indicator }
+ Done2:boolean;                   { Done2 }
+ SlotList:array[1..1] of byte;    { Slot list }
 begin
  if RandByte(100)<=5 then RandomStepPos(r_r33.p4.x,r_r33.p4.y,false);
  if player.f115<>r_r33.p4.x then exit;

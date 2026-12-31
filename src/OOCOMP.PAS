@@ -20,7 +20,7 @@ implementation
 uses OOLIB,OOIO,OOCOMM;
 { ShowComputerIntro - Show computer intro }
 procedure ShowComputerIntro;
-var fill0:array[1..44] of byte;
+var fill0:array[1..44] of byte;   { Preserve data segment spacing }
 begin
  SendCRLF;
  SendLn(AnsiColor(11)+'An amber monitor flickers in the dark of the missile silo''s control');
@@ -244,7 +244,7 @@ begin
 end;
 { CreateBlastCrater - Create blast crater }
 procedure CreateBlastCrater(Num:byte; Idx:byte; Flag:boolean);
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  if not Flag then begin
   if (Num>2) and (Idx>3) then map[Num-1][Idx-1-1]^:=#2;
@@ -313,7 +313,7 @@ procedure PromptLaunchCode(var SlotList:Tarray_1_5_of_byte; var Flag:boolean);
 var I:byte;
  J:byte;
  K:byte;
- Line:string[6];
+ Line:string[6];                  { Current line of text }
  Buf:string[6];
 begin
  SendStr(AnsiColor(6));
@@ -446,7 +446,7 @@ begin
 end;
 { ViewMissionQuotes - View mission quotes }
 procedure ViewMissionQuotes;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
  J:byte;
 begin

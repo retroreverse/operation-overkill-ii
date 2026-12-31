@@ -7,9 +7,9 @@ unit OOWEAPON;
 interface
 uses oocrt,dos,OOGLOBAL;
 var
- PlayerRangedWpn:array[1..3] of integer;
- EnemyRangedWpn:array[1..3] of integer;
- RangedDamage:integer;
+ PlayerRangedWpn:array[1..3] of integer; { Player ranged weapon }
+ EnemyRangedWpn:array[1..3] of integer; { Enemy ranged weapon }
+ RangedDamage:integer;            { Ranged damage }
 procedure RunRangedCombat(Num:byte);
 function EnemyHasRangedWpn:boolean;
 implementation
@@ -21,7 +21,7 @@ procedure PlayerRangedAttack; forward;
 procedure EnemyRangedAttack; forward;
 { EnemyHasRangedWpn - Enemy has ranged weapon }
 function EnemyHasRangedWpn:boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Found:=false;
  if (player2.f132[1]>=8) and ((player2.f132[1]<=15) and (player2.f136>0)) then Found:=true
@@ -187,7 +187,7 @@ end;
 { PlayerRangedAttack - Player ranged attack }
 procedure PlayerRangedAttack;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  RangedDamage:=0;
  Found:=false;

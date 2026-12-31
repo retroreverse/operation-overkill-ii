@@ -275,7 +275,7 @@ end;
 { SpawnRandomMonster - Spawn random monster }
 procedure SpawnRandomMonster;
 var I:integer;
- fill2:byte;
+ fill2:byte;                      { Preserve data segment spacing }
 begin
  OpponentRecNum:=101;
  if player.f117=1 then begin

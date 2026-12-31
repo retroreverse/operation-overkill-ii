@@ -31,17 +31,17 @@ begin
 end;
 { ShowPopupMsg - Show popup message }
 procedure ShowPopupMsg(SlotList:Tarray_1_10_of_string_80_; TextStr:Str80);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:integer;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
  Num:integer;
- Code:integer;
+ Code:integer;                    { Numeric result or status code }
  Tmp:integer;
- Slot:integer;
- PosX:integer;
- Ch:char;
+ Slot:integer;                    { Result from random }
+ PosX:integer;                    { Position x }
+ Ch:char;                         { Input character or menu response }
 begin
  SaveScreen(4);
  Found:=false;

@@ -19,15 +19,16 @@ procedure ShowBarlonRules; forward;
 { PlayMeatDarts - Play meat darts }
 procedure PlayMeatDarts;
 var g:Tarray_1_4_of_byte;
- names:array[1..4] of Str20;
- points:Tarray_1_4_of_byte;
+ names:array[1..4] of Str20;      { Names }
+ points:Tarray_1_4_of_byte;       { Points }
  Tmp:integer;
- Slot:byte;
- Col:byte;
- Ch:char;
- Row:byte;
+ Slot:byte;                       { Slot }
+ Col:byte;                        { Col }
+ Ch:char;                         { Input character or menu response }
+ Row:byte;                        { Row }
+ { Draw the target for the darts game. }
  procedure DrawDartsBoard;
- var Code:byte;
+ var Code:byte;                   { Numeric result or status code }
  begin
   ClearScreen;
   SendLn(AnsiColor(11)+'-[==- Meat Darts Score Board -==]-');
@@ -311,10 +312,10 @@ begin
 end;
 { PickpocketRecruit - Pickpocket recruit }
 procedure PickpocketRecruit;
-var Line:Str20;
- Amt:longint;
- Factor:real;
- Ch:char;
+var Line:Str20;                   { Current line of text }
+ Amt:longint;                     { Amount under consideration }
+ Factor:real;                     { Factor }
+ Ch:char;                         { Input character or menu response }
 begin
  Line:='';
  SelectPlayer(3,Line);
@@ -394,8 +395,8 @@ begin
 end;
 { ArmWrestleRecruit - Arm wrestle recruit }
 procedure ArmWrestleRecruit;
-var Line:Str20;
- Ch:char;
+var Line:Str20;                   { Current line of text }
+ Ch:char;                         { Input character or menu response }
  I:integer;
  J:integer;
 begin
@@ -502,15 +503,15 @@ end;
 { PlayRoachRaces - Play roach races }
 procedure PlayRoachRaces;
 var g:Tarray_1_4_of_byte;
- names:array[1..4] of Str20;
- pos_:array[1..4] of integer;
+ names:array[1..4] of Str20;      { Names }
+ pos_:array[1..4] of integer;     { Position }
  I:integer;
  J:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  K:integer;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
  Num:integer;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  ClearScreen;
  for I:=1 to 4 do begin
@@ -667,7 +668,7 @@ end;
 { ShowBarlonIntro - Show Barlon Tavern intro }
 procedure ShowBarlonIntro;
 var I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
 begin
  ClearScreen;
  if AnsiTermActive then SendTermCmd('1')
@@ -746,7 +747,7 @@ begin
 end;
 { ShowBarlonRules - Show Barlon Tavern rules }
 procedure ShowBarlonRules;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:integer;
  J:byte;
 begin
@@ -823,7 +824,7 @@ begin
 end;
 { BarlonTavernMenu - Barlon Tavern tavern menu }
 procedure BarlonTavernMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  repeat
   TermLineFlags[5]:=0;

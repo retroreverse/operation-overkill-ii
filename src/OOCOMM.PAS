@@ -26,7 +26,7 @@ implementation
 uses ASYNC,OOFOSSIL;
 { CommOpen - Open active COM port via FOSSIL or internal ASYNC driver }
 procedure CommOpen(Num:word);
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  ComPortNum:=Num;
  case UseInternalAsync of
@@ -67,7 +67,7 @@ begin
 end;
 { CommCarrier - Check carrier detect; halt if carrier is lost unexpectedly }
 function CommCarrier:boolean;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  Found:=true;
  if not LocalMode then begin

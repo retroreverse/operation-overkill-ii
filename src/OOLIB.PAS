@@ -7,7 +7,7 @@ unit OOLIB;
 interface
 uses oocrt,dos,OOGLOBAL;
 const
- ActionHitZone:array[1..3] of string[5]=('A','B','C');
+ ActionHitZone:array[1..3] of string[5]=('A','B','C'); { Action hit zone }
 function RandByte(Num:byte):byte;
 function RandInt(Num:integer):integer;
 function RandLong(Amt:longint):longint;
@@ -89,8 +89,8 @@ begin
 end;
 { RandLong - Rand long }
 function RandLong(Amt:longint):longint;
-var Total:longint;
- Cost:longint;
+var Total:longint;                { Running total }
+ Cost:longint;                    { Result from random }
 begin
  Total:=random(word(Amt))+1;
  if Amt>1 then
@@ -130,19 +130,19 @@ begin
 end;
 { GetDayIndex - Get day index }
 procedure GetDayIndex(var Num:byte);
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  Line:=copy(today.longdate,1,2);
  Num:=(pos(Line,'Su Mo Tu We Th Fr Sa')-1) div 3;
 end;
 { PadStr - Pad string }
 function PadStr(TextStr:string; Flag:boolean; Num:integer):string;
-var Line:string;
+var Line:string;                  { Current line of text }
  Buf:string;
  I:byte;
- fill301:byte;
+ fill301:byte;                    { Preserve data segment spacing }
  J:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=length(TextStr);
  Buf:=TextStr;
@@ -168,7 +168,7 @@ begin
 end;
 { IntToStr - Integer to string }
 function IntToStr(Amt:longint):Str10;
-var Line:Str10;
+var Line:Str10;                   { Current line of text }
 begin
  str(Amt,Line);
  IntToStr:=Line;
@@ -209,7 +209,7 @@ begin
 end;
 { FileExists - File exists }
 function FileExists(TextStr:Str80):boolean;
-var TxtFile:text;
+var TxtFile:text;                 { Text file handle }
 begin
  assign(TxtFile,TextStr);
  {$I-}reset(TxtFile){$I+};
@@ -221,7 +221,7 @@ begin
 end;
 { DeleteFileIfExists - Delete file if exists }
 procedure DeleteFileIfExists(TextStr:Str80);
-var BinFile:file;
+var BinFile:file;                 { Bin file handle }
 begin
  if FileExists(TextStr) then begin
   assign(BinFile,TextStr);
@@ -232,11 +232,11 @@ begin
 end;
 { PathMissing - Path missing }
 function PathMissing(TextStr:Str80):boolean;
-var TxtFile:text;
- Found:boolean;
+var TxtFile:text;                 { Text file handle }
+ Found:boolean;                   { Indicates a matching entry }
  I:byte;
  J:byte;
- Line:Str80;
+ Line:Str80;                      { Current line of text }
 begin
  TextStr:=UpStr(TextStr);
  Found:=false;
@@ -270,12 +270,13 @@ end;
 procedure ShowFile(Num:byte; TextStr:Str80; Idx:byte; Flag:boolean; Mode:integer);
 var I2:byte;
  TmpStr:string;
- Valid:boolean;
- Done2:boolean;
+ Valid:boolean;                   { Valid }
+ Done2:boolean;                   { Done2 }
  I3:integer;
+ { Pause output until the caller acknowledges the page. }
  procedure PromptMore;
- var Key:char;
-  Row:byte;
+ var Key:char;                    { Result from upcase }
+  Row:byte;                       { Row }
  begin
   SendStr(AnsiColor(5)+'(Yes/No/Cont)  é ');
   repeat
@@ -351,7 +352,7 @@ end;
 { FindEmptyItemSlot - Find empty item slot }
 procedure FindEmptyItemSlot;
 var I:integer;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  if player.f117=2 then I:=401
  else I:=301;
@@ -375,8 +376,8 @@ begin
 end;
 { FindPlayerByName - Find player by name }
 function FindPlayerByName(Flag:boolean; TextStr:Str20):boolean;
-var Done:boolean;
- Line:Str20;
+var Done:boolean;                 { Loop termination flag }
+ Line:Str20;                      { Current line of text }
  I:byte;
 begin
  Done:=false;
@@ -440,7 +441,7 @@ begin
 end;
 { WriteGameLog - Write game log }
 procedure WriteGameLog(Ch:char; TextStr:Str80);
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
  Buf:Str20;
  I:byte;
 begin
@@ -503,12 +504,12 @@ begin
 end;
 { ShowPlayerStats - Show player stats }
 procedure ShowPlayerStats(PlrRec:TPlayer; Num:byte; Flag:boolean);
-var SlotList:array[1..2] of byte;
- ItemList:array[1..2] of byte;
- RankList:array[1..2] of integer;
+var SlotList:array[1..2] of byte; { Slot list }
+ ItemList:array[1..2] of byte;    { Item list }
+ RankList:array[1..2] of integer; { Rank list }
  I:byte;
  J:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
 begin
  if not AnsiTermActive then begin
   ClearScreen;
@@ -778,11 +779,11 @@ end;
 procedure SaveMapData(TextStr:Str80; Num:byte);
 var I:byte;
  J:byte;
- BinFile:file;
- BufPtr:pointer;
- DataPtr:^char;
+ BinFile:file;                    { Bin file handle }
+ BufPtr:pointer;                  { Pointer to the buffer record }
+ DataPtr:^char;                   { Pointer to the working char record }
  K:integer;
- Idx:word;
+ Idx:word;                        { Selected entry number }
 begin
  K:=750;
  getmem(BufPtr,K);
@@ -812,7 +813,7 @@ end;
 { LoadMapData - Load map data }
 procedure LoadMapData(TextStr:Str80; Num:byte);
 var I:byte;
- BinFile:file of char;
+ BinFile:file of char;            { Bin file handle }
  J:integer;
 begin
  assign(BinFile,DataPath+TextStr);
@@ -824,7 +825,7 @@ end;
 { HasItemType - Has item type }
 function HasItemType(Num:byte):boolean;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  I:=0;
@@ -837,9 +838,9 @@ begin
 end;
 { LogBulletin - Log bulletin }
 procedure LogBulletin(Ch:char; TextStr:Str40; NameStr:Str20; PathStr:Str20);
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:integer;
- fill5A:byte;
+ fill5A:byte;                     { Preserve data segment spacing }
 begin
  GetDateTimeStr;
  assign(f_info,DataPath+informfn);
@@ -878,11 +879,11 @@ begin
 end;
 { CalcRegChecksum - Calc registration checksum }
 function CalcRegChecksum(TextStr:Str80; Num:byte):Str80;
-var Factor:real;
- SlotList:array[1..14] of byte;
+var Factor:real;                  { Factor }
+ SlotList:array[1..14] of byte;   { Slot list }
  I:byte;
  J:byte;
- Line:Str80;
+ Line:Str80;                      { Current line of text }
  Buf:Str80;
 begin
  case Num of
@@ -940,8 +941,8 @@ begin
 end;
 { LoadBankAccount - Load bank account }
 procedure LoadBankAccount(TextStr:Str20; var BankRec:TInvent; var Num:byte);
-var Found:boolean;
- Ok:boolean;
+var Found:boolean;                { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
 begin
  BankRec.f0:='NOBODY';
  assign(f_inv,DataPath+bankfn);
@@ -990,7 +991,7 @@ begin
 end;
 { ToggleCombatMode - Toggle combat mode }
 procedure ToggleCombatMode;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  TermLineFlags[5]:=0;
  if not player.f63 then ShowFile(1,TextFilePath+'COMBAT.ASC',1,false,22);
@@ -1095,7 +1096,7 @@ function CountActiveBases:byte;
 var I:byte;
  J:byte;
  K:byte;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
 begin
  Idx:=0;
  J:=0;
@@ -1115,7 +1116,7 @@ end;
 procedure CalcHitChance(Num:byte; var Idx:byte; var Mode:byte);
 var I:byte;
  J:byte;
- fill2:array[1..2] of byte;
+ fill2:array[1..2] of byte;       { Preserve data segment spacing }
 begin
  Idx:=100;
  J:=1;
@@ -1142,19 +1143,19 @@ begin
 end;
 { RunActionCombat - Run action combat }
 function RunActionCombat(Flag:boolean):boolean;
-var Line:string[100];
+var Line:string[100];             { Current line of text }
  I:byte;
  J:byte;
  K:byte;
- Idx:byte;
+ Idx:byte;                        { Selected entry number }
  Num:byte;
- Code:integer;
+ Code:integer;                    { Numeric result or status code }
  Tmp:integer;
- Slot:integer;
- SlotList:array[1..2] of byte;
- Done:boolean;
- Ch:char;
- PosX:integer;
+ Slot:integer;                    { Slot }
+ SlotList:array[1..2] of byte;    { Slot list }
+ Done:boolean;                    { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
+ PosX:integer;                    { Position x }
 begin
  if HostCpuType=4 then I:=2
  else I:=1;
@@ -1259,11 +1260,11 @@ begin
 end;
 { UpdatePlayerLevel - Update player level }
 procedure UpdatePlayerLevel(Flag:boolean);
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
  I:integer;
  J:integer;
  K:integer;
- Idx:integer;
+ Idx:integer;                     { Selected entry number }
 begin
  J:=player.f85;
  if (player.f81>=0) and (player.f81<ExpLevel1) then player.f85:=0;
@@ -1333,7 +1334,7 @@ begin
 end;
 { IsPlayerOnline - Is player online }
 function IsPlayerOnline(TextStr:Str20):boolean;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
 begin
  Done:=false;
@@ -1346,10 +1347,10 @@ begin
 end;
 { ParseNumList - Parse number list }
 procedure ParseNumList(TextStr:Str80; var SlotList:Tarray_1_20_of_byte);
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
  I:byte;
  J:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  K:integer;
 begin
  for K:=1 to 20 do SlotList[K]:=0;
@@ -1373,11 +1374,11 @@ begin
 end;
 { ShowEquipment - Show equipment }
 procedure ShowEquipment(PlrRec:TPlayer; Num:byte; Flag:boolean);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:byte;
  J:byte;
  K:byte;
- SlotList:array[1..3] of Str80;
+ SlotList:array[1..3] of Str80;   { Slot list }
 begin
  if Flag then begin
   SendStr(AnsiColor(Num));
@@ -1415,7 +1416,7 @@ end;
 { HasAnySlot - Has any slot }
 function HasAnySlot(SlotList:Tarray_1_20_of_byte):boolean;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  I:=0;
@@ -1434,9 +1435,9 @@ begin
 end;
 { ExportFrontier - Export frontier }
 procedure ExportFrontier;
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
  I:word;
- TxtFile:text;
+ TxtFile:text;                    { Text file handle }
 begin
  if FileExists(DataPath+frontierfn) then begin
   assign(WorkTextFile,AsciiScorePath+'FRONTIER.ASC');

@@ -43,6 +43,7 @@ procedure EditBackspace; forward;
 procedure EditTab; forward;
 procedure SendStrRaw(TextStr:Str150); forward;
 const debugkeys=false; { disabled developer hot keys }
+{ Flush and close the modem port for a remote session. }
 procedure CloseModem;
 begin
  if not LocalMode then begin
@@ -60,14 +61,14 @@ begin
 end;
 { DesqViewPause - Desq view pause }
 procedure DesqViewPause;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ax:=4096;
  Intr(21,Regs);
 end;
 { YieldTimeSlice - Yield time slice }
 procedure YieldTimeSlice;
-var fill0:Tarray_1_20_of_byte;
+var fill0:Tarray_1_20_of_byte;    { Preserve data segment spacing }
 begin
  case MultitaskerType of
   0: begin
@@ -79,14 +80,14 @@ begin
 end;
 { GetKey - Get key }
 function GetKey:char;
-var Ch:char;
- Found:boolean;
- Done:boolean;
+var Ch:char;                      { Input character or menu response }
+ Found:boolean;                   { Indicates a matching entry }
+ Done:boolean;                    { Loop termination flag }
  I:integer;
- Ok:boolean;
+ Ok:boolean;                      { Result of the current operation }
  J:integer;
  K:integer;
- Valid:boolean;
+ Valid:boolean;                   { Valid }
 begin
  J:=0;
  K:=120;
@@ -138,7 +139,7 @@ begin
 end;
 { PutChar - Put character }
 procedure PutChar(Ch:char);
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
 begin
  if CommCarrier then CommSendChar(Ch);
  if (CommCharAvail or KeyPressed) and not InLineInput then begin
@@ -161,7 +162,7 @@ end;
 { EditTab - Edit tab }
 procedure EditTab;
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
 begin
  for I:=1 to 5 do
   if length(LineInputBuf)<78 then begin
@@ -180,9 +181,9 @@ end;
 { ReadLine - Read line }
 function ReadLine:Str150;
 var I:integer;
- Ch:char;
- Done:boolean;
- fill4:array[1..6] of byte;
+ Ch:char;                         { Input character or menu response }
+ Done:boolean;                    { Loop termination flag }
+ fill4:array[1..6] of byte;       { Preserve data segment spacing }
  J:integer;
  K:integer;
 begin
@@ -246,7 +247,7 @@ end;
 { SendStrRaw - Send string raw }
 procedure SendStrRaw(TextStr:Str150);
 var I:byte;
- Ch:char;
+ Ch:char;                         { Input character or menu response }
  J:integer;
 begin
  J:=length(TextStr);
@@ -270,7 +271,7 @@ begin
 end;
 { SendStr - Send string }
 procedure SendStr(TextStr:Str150);
-var fill98:array[1..10] of byte;
+var fill98:array[1..10] of byte;  { Preserve data segment spacing }
 begin
  SendStrRaw(TextStr);
 end;
@@ -282,7 +283,7 @@ begin
 end;
 { SendLn - Send line }
 procedure SendLn(TextStr:Str150);
-var fill98:array[1..2] of byte;
+var fill98:array[1..2] of byte;   { Preserve data segment spacing }
 begin
  SendStr(TextStr);
  SendCRLF;
@@ -320,12 +321,12 @@ begin
 end;
 { ReadNumber - Read number }
 function ReadNumber(TextStr:Str150):longint;
-var Done:boolean;
- Ch:char;
- Amt:longint;
+var Done:boolean;                 { Loop termination flag }
+ Ch:char;                         { Input character or menu response }
+ Amt:longint;                     { Amount under consideration }
  I:integer;
  J:integer;
- Line:Str10;
+ Line:Str10;                      { Current line of text }
 begin
  Done:=false;
  if length(QueuedInput)>0 then begin
@@ -381,7 +382,7 @@ begin
 end;
 { PausePrompt - Pause prompt }
 procedure PausePrompt;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  if not GameOverFlag then begin
@@ -407,7 +408,7 @@ begin
 end;
 { ReadPassword - Read password }
 procedure ReadPassword(var TextStr:Str20; Num:byte);
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  TextStr:='';
  InLineInput:=true;
@@ -430,10 +431,10 @@ begin
 end;
 { SysopChat - Sysop chat }
 procedure SysopChat;
-var Line:Str150;
- Found:boolean;
+var Line:Str150;                  { Current line of text }
+ Found:boolean;                   { Indicates a matching entry }
  Buf:Str150;
- fill130:byte;
+ fill130:byte;                    { Preserve data segment spacing }
 begin
  NeedRedrawMap:=true;
  if TermLineFlags[7]<>0 then exit;
@@ -489,7 +490,7 @@ begin
 end;
 { AnsiColor - ANSI color }
 function AnsiColor(Num:byte):Str20;
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
 begin
  Line:='';
  if AnsiEnabled then begin
@@ -522,21 +523,21 @@ begin
 end;
 { AnsiLeft - ANSI left }
 function AnsiLeft(Num:byte):Str10;
-var Line:Str10;
+var Line:Str10;                   { Current line of text }
 begin
  str(Num,Line);
  AnsiLeft:=#27'['+Line+'D';
 end;
 { AnsiRight - ANSI right }
 function AnsiRight(Num:byte):Str10;
-var Line:Str10;
+var Line:Str10;                   { Current line of text }
 begin
  str(Num,Line);
  AnsiRight:=#27'['+Line+'C';
 end;
 { AnsiGotoXY - ANSI goto xy }
 function AnsiGotoXY(Num:byte; Idx:byte):Str10;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
  Buf:Str80;
 begin
  Line:=#27'[';
@@ -620,7 +621,7 @@ procedure DrawStatusBar;
 var I:byte;
  J:byte;
  K:integer;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
 begin
  I:=WhereX;
  J:=WhereY;
@@ -673,19 +674,19 @@ end;
 procedure HandleSysopKey(Num:integer);
 var I:byte;
  J:byte;
- Ch:char;
- TxtFile:text;
+ Ch:char;                         { Input character or menu response }
+ TxtFile:text;                    { Text file handle }
  K:integer;
- now:TClockStr;
- fill11A:array[1..2] of byte;
- Amt:longint;
- Total:longint;
- Line:string;
+ now:TClockStr;                   { Now }
+ fill11A:array[1..2] of byte;     { Preserve data segment spacing }
+ Amt:longint;                     { Amount under consideration }
+ Total:longint;                   { Running total }
+ Line:string;                     { Current line of text }
  Buf:string;
  TmpStr:Str10;
- NameStr:Str10;
- fill33C:array[1..18] of byte;
- fill34E:byte;
+ NameStr:Str10;                   { Name text }
+ fill33C:array[1..18] of byte;    { Preserve data segment spacing }
+ fill34E:byte;                    { Preserve data segment spacing }
 begin
  case Num of
   59: begin

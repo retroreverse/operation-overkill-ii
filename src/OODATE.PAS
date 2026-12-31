@@ -7,12 +7,12 @@ unit OODATE;
 interface
 uses oocrt,dos,OOGLOBAL;
 const
- monthdays:array[1..12] of integer=(31,28,31,30,31,30,31,31,30,31,30,31);
+ monthdays:array[1..12] of integer=(31,28,31,30,31,30,31,31,30,31,30,31); { Monthdays }
  { (sic) original spelling 'Feburary' }
  monthnames:array[1..12] of Str20=('January','Feburary','March','April','May','June','July','August','September',
   'October','November','December');
- daynames:array[0..6] of Str20=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday');
- JulianMonthDays:array[1..12] of integer=(31,28,31,30,31,30,31,31,30,31,30,31);
+ daynames:array[0..6] of Str20=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'); { Daynames }
+ JulianMonthDays:array[1..12] of integer=(31,28,31,30,31,30,31,31,30,31,30,31); { Julian month days }
 procedure GetDateTimeStr;
 function GetJulianDay:integer;
 procedure SyncSystemClock;
@@ -20,10 +20,10 @@ implementation
 function CalcDayOfWeek(Num:integer; Idx:word; Mode:integer):integer; forward;
 { CalcDayOfWeek - Compute day of week (0=Sun..6=Sat) via DOS date services }
 function CalcDayOfWeek(Num:integer; Idx:word; Mode:integer):integer;
-var Regs:registers;
- SaveRegs:registers;
+var Regs:registers;               { Regs }
+ SaveRegs:registers;              { Save regs }
  I:integer;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  if (Idx=2) and ((Num mod 4=0) and (Mode=29)) then Found:=true;
@@ -49,9 +49,9 @@ begin
 end;
 { GetDateTimeStr - Refresh system date/time strings and packed DOS timestamp }
 procedure GetDateTimeStr;
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
  Buf:Str80;
- fillA4:Tarray_1_4_of_byte;
+ fillA4:Tarray_1_4_of_byte;       { Preserve data segment spacing }
  I:word;
 begin
  GetTime(today.hour,today.min,today.sec,today.sec100);
@@ -77,9 +77,9 @@ function GetJulianDay:integer;
 var I:integer;
  J:byte;
  K:byte;
- Regs:registers;
- Idx:integer;
- fill1C:array[1..6] of byte;
+ Regs:registers;                  { Regs }
+ Idx:integer;                     { Selected entry number }
+ fill1C:array[1..6] of byte;      { Preserve data segment spacing }
  Num:integer;
 begin
  Regs.ax:=10752;

@@ -1,3 +1,5 @@
+{ OOCRT.PAS - CRT services shared by the game and setup programs. }
+
 unit OOCRT;
 { Turbo Pascal 7.0 CRT unit with a 32 bit Delay calibration; see OOCRT.ASM. }
 {$S-,I-,R-,B-,V-,G-,F-,A+}
@@ -11,14 +13,14 @@ const
  LightMagenta=13; Yellow=14; White=15; Blink=128;
 var
  DelayLo,DelayHi:word;      { delay loops per millisecond }
- CheckBreak:boolean;
- CheckEOF:boolean;
- DirectVideo:boolean;
- CheckSnow:boolean;
- LastMode:word;
- TextAttr:byte;
- WindMin:word;
- WindMax:word;
+ CheckBreak:boolean;              { Enable Ctrl-Break checks }
+ CheckEOF:boolean;                { Treat Ctrl-Z as end of input }
+ DirectVideo:boolean;             { Permit direct video memory writes }
+ CheckSnow:boolean;               { Avoid display snow on CGA }
+ LastMode:word;                   { Previous text mode }
+ TextAttr:byte;                   { Current text color and intensity }
+ WindMin:word;                    { Upper left corner of the text window }
+ WindMax:word;                    { Lower right corner of the text window }
 procedure AssignCrt(var f:text);
 function KeyPressed:boolean;
 function ReadKey:char;
@@ -42,9 +44,9 @@ procedure NoSound;
 implementation
 var
  ScreenMax:word;            { last column and row of the screen }
- NormAttr:byte;
- ScanCode:char;
- BreakFlag:boolean;
+ NormAttr:byte;                   { Norm attribute }
+ ScanCode:char;                   { Scan code }
+ BreakFlag:boolean;               { Break indicator }
 {$L OOCRT.OBJ}
 procedure Initialize; near; external;
 procedure AssignCrt(var f:text); external;
@@ -67,6 +69,7 @@ procedure NormVideo; external;
 procedure Delay(ms:word); external;
 procedure Sound(hz:word); external;
 procedure NoSound; external;
+{ Handle a break request during console I/O. }
 procedure BreakExit; near;
 begin
  halt(255);

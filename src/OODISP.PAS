@@ -7,18 +7,19 @@ unit OODISP;
 interface
 uses oocrt,dos,OOGLOBAL;
 const
- TermArmorCost:array[0..4] of longint=(0,4500,14500,29000,42500);
- TermEquipCost:array[0..12] of longint=(0,50,200,300,500,800,1000,1500,1750,2000,3000,5000,15000);
- TermSuitCost:array[0..2] of longint=(0,4500,13500);
+ TermArmorCost:array[0..4] of longint=(0,4500,14500,29000,42500); { Term armor cost }
+ TermEquipCost:array[0..12] of longint=(0,50,200,300,500,800,1000,1500,1750,2000,3000,5000,15000); { Term equip cost }
+ TermSuitCost:array[0..2] of longint=(0,4500,13500); { Term suit cost }
  TermWpnCost:array[0..14] of longint=(0,700,4250,9500,18000,32500,55750,0,7500,12000,19250,30500,41000,64750,0);
+  { Term weapon cost }
 var
- sfx:array[1..50] of TSfx;
- VocStatusWord:word;
- VoxResult:word;
- VoxDriver:pointer;
- VocDataPtr:^TVocHdr;
- SoundFxFile:file;
- fill16E4:Tarray_1_4_of_byte;
+ sfx:array[1..50] of TSfx;        { Sfx }
+ VocStatusWord:word;              { VOC status word }
+ VoxResult:word;                  { Vox result }
+ VoxDriver:pointer;               { Vox driver }
+ VocDataPtr:^TVocHdr;             { Pointer to the VOC data record }
+ SoundFxFile:file;                { Sound effects file handle }
+ fill16E4:Tarray_1_4_of_byte;     { Preserve data segment spacing }
 function FileExistsDisp(TextStr:Str80):boolean;
 procedure TermShowArt(Ch:char);
 procedure InitSoundFx;
@@ -52,7 +53,7 @@ procedure IncomingSoundVoc(TextStr:string); forward;
 var screenmem:array[1..4000] of byte absolute $B800:0;
 { FileExistsDisp - File exists display }
 function FileExistsDisp(TextStr:Str80):boolean;
-var TxtFile:text;
+var TxtFile:text;                 { Text file handle }
 begin
  assign(TxtFile,TextStr);
  {$I-}reset(TxtFile){$I+};
@@ -64,12 +65,12 @@ begin
 end;
 { PadStrDisp - Pad string display }
 function PadStrDisp(TextStr:string; Flag:boolean; Num:integer):string;
-var Line:string;
+var Line:string;                  { Current line of text }
  Buf:string;
  I:byte;
- fill301:byte;
+ fill301:byte;                    { Preserve data segment spacing }
  J:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=length(TextStr);
  Buf:=TextStr;
@@ -88,7 +89,7 @@ begin
 end;
 { IntToStrDisp - Integer to string display }
 function IntToStrDisp(Amt:longint):Str10;
-var Line:Str10;
+var Line:Str10;                   { Current line of text }
 begin
  str(Amt,Line);
  IntToStrDisp:=Line;
@@ -107,7 +108,7 @@ procedure DrawStatusBarDisp;
 var I:byte;
  J:byte;
  K:integer;
- Line:Str20;
+ Line:Str20;                      { Current line of text }
 begin
  I:=WhereX;
  J:=WhereY;
@@ -149,14 +150,14 @@ begin
 end;
 { TermShowArt - ANSIterm show art }
 procedure TermShowArt(Ch:char);
-var BinFile:file;
+var BinFile:file;                 { Bin file handle }
  TmpFile:file;
  I:byte;
- fill101:byte;
- fill102:array[1..258] of byte;
+ fill101:byte;                    { Preserve data segment spacing }
+ fill102:array[1..258] of byte;   { Preserve data segment spacing }
  J:byte;
- DatFile:file;
- fill286:array[1..256] of byte;
+ DatFile:file;                    { DAT file handle }
+ fill286:array[1..256] of byte;   { Preserve data segment spacing }
 begin
  case Ch of
   'A': begin
@@ -252,7 +253,7 @@ begin
 end;
 { TermDrawScreen - ANSIterm draw screen }
 procedure TermDrawScreen(TextStr:string);
-var Line:string;
+var Line:string;                  { Current line of text }
  Buf:string;
  I:integer;
  J:integer;
@@ -830,8 +831,9 @@ end;
 { TermDrawHeader - ANSIterm draw header }
 procedure TermDrawHeader(S3:string);
 var I:integer;
- Slot:integer;
- Line:string;
+ Slot:integer;                    { Slot }
+ Line:string;                     { Current line of text }
+ { Draw a bordered region on the terminal. }
  procedure TermDrawBox(Code:byte; Tmp:byte; S2:Str20);
  begin
   GotoXY(Code,Tmp);
@@ -895,7 +897,7 @@ begin
 end;
 { GetDayIndexDisp - Get day index display }
 procedure GetDayIndexDisp(var Num:byte);
-var Line:Str80;
+var Line:Str80;                   { Current line of text }
 begin
  Line:=copy(today.longdate,1,2);
  Num:=(pos(Line,'Su Mo Tu We Th Fr Sa')-1) div 3;
@@ -917,7 +919,7 @@ begin
 end;
 { SetCursorVisible - Set cursor visible }
 procedure SetCursorVisible(Flag:boolean);
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  if Flag then begin
   if mem[$0:$449]=7 then Regs.cx:=3085
@@ -949,7 +951,7 @@ begin
 end;
 { TerrainLegend - Terrain legend }
 function TerrainLegend(Num:byte):Str30;
-var Line:Str30;
+var Line:Str30;                   { Current line of text }
  I:byte;
 begin
  Line:='?? = Unknown              ';
@@ -1025,9 +1027,9 @@ procedure TermDrawMap(TextStr:string);
 var I:integer;
  J:byte;
  K:byte;
- Idx:byte;
- SlotList:array[1..9] of byte;
- Line:string;
+ Idx:byte;                        { Selected entry number }
+ SlotList:array[1..9] of byte;    { Slot list }
+ Line:string;                     { Current line of text }
  Buf:Str30;
  TmpStr:string;
 begin
@@ -1374,8 +1376,8 @@ begin
 end;
 { InitSoundFx - Initialize sound FX }
 procedure InitSoundFx;
-var BinFile:file;
- fill80:array[1..2] of byte;
+var BinFile:file;                 { Bin file handle }
+ fill80:array[1..2] of byte;      { Preserve data segment spacing }
 begin
  if SoundFxEnabled then begin
   if not FileExistsDisp('OOIIFX.DRV') then halt(47);
@@ -1405,8 +1407,8 @@ end;
 procedure VocPlay(TextStr:string);
 var I:integer;
  J:integer;
- fill104:array[1..2] of byte;
- fill106:byte;
+ fill104:array[1..2] of byte;     { Preserve data segment spacing }
+ fill106:byte;                    { Preserve data segment spacing }
 begin
  if DebugTraceOn then writeln('vocPlay: "'+TextStr+'"');
  J:=0;

@@ -15,12 +15,12 @@ procedure DeleteEmailRecord(var Num:integer); forward;
 procedure ReadEmailLoop; forward;
 { SendSquadMassMail - Send squadron mass mail }
 procedure SendSquadMassMail;
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
  I:byte;
  J:byte;
  K:byte;
- Idx:byte;
- SlotList:Tarray_1_20_of_string_80_;
+ Idx:byte;                        { Selected entry number }
+ SlotList:Tarray_1_20_of_string_80_; { Slot list }
 begin
  CheckTimeLeft;
  if GameOverFlag then exit;
@@ -75,13 +75,13 @@ begin
 end;
 { ComposePrivateMail - Compose private mail }
 procedure ComposePrivateMail(Num:byte; Idx:byte);
-var Line:Str20;
+var Line:Str20;                   { Current line of text }
  Buf:Str20;
  I:integer;
  J:byte;
- Found:boolean;
- SlotList:Tarray_1_20_of_string_80_;
- fill684:array[1..44] of byte;
+ Found:boolean;                   { Indicates a matching entry }
+ SlotList:Tarray_1_20_of_string_80_; { Slot list }
+ fill684:array[1..44] of byte;    { Preserve data segment spacing }
 begin
  CheckTimeLeft;
  if GameOverFlag then exit;
@@ -164,8 +164,8 @@ begin
 end;
 { DeleteEmailRecord - Delete email record }
 procedure DeleteEmailRecord(var Num:integer);
-var BinFile:file of TMail;
- fill80:array[1..1728] of byte;
+var BinFile:file of TMail;        { Bin file handle }
+ fill80:array[1..1728] of byte;   { Preserve data segment spacing }
  I:byte;
  J:byte;
 begin
@@ -194,10 +194,10 @@ begin
 end;
 { ReadEmailLoop - Read email loop }
 procedure ReadEmailLoop;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:integer;
  J:byte;
- Key:char;
+ Key:char;                        { Key }
 begin
  I:=-1;
  repeat
@@ -244,7 +244,7 @@ begin
 end;
 { EmailMenu - Email menu }
 procedure EmailMenu;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  assign(f_mail,DataPath+emailfn);
  reset(f_mail);

@@ -43,7 +43,7 @@ function VerifyAccessCode(TextStr:Str20):boolean; forward;
 { InitSessionFlags - Initialize session flags }
 procedure InitSessionFlags;
 var I:byte;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  for I:=1 to 10 do ActiveEvents[I]:=2;
  for I:=9 to 25 do TermLineFlags[I]:=0;
@@ -73,9 +73,9 @@ begin
 end;
 { ParseDropLine - Parse drop line }
 procedure ParseDropLine(TextStr:string; var Num:byte; var Idx:byte);
-var fill100:byte;
- Found:boolean;
- Line:Str80;
+var fill100:byte;                 { Preserve data segment spacing }
+ Found:boolean;                   { Indicates a matching entry }
+ Line:Str80;                      { Current line of text }
 begin
  Num:=70;
  Idx:=70;
@@ -103,7 +103,7 @@ begin
 end;
 { StripConfigComment - Strip config comment }
 function StripConfigComment(TextStr:Str80):Str80;
-var Line:string;
+var Line:string;                  { Current line of text }
 begin
  Line:=TextStr;
  Line:=TrimStr(Line);
@@ -142,8 +142,8 @@ end;
 { LoadConfig - Load config }
 procedure LoadConfig;
 var I:byte;
- Found:boolean;
- Line:Str80;
+ Found:boolean;                   { Indicates a matching entry }
+ Line:Str80;                      { Current line of text }
 begin
  if FileExistsDisp('TESTLOCK.UP') then DebugTraceOn:=true
  else DebugTraceOn:=false;
@@ -300,7 +300,7 @@ begin
 end;
 { ReadBbsInfo - Read BBS info }
 procedure ReadBbsInfo;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  if not FileExistsDisp(DataPath+'BBSINFO.OO') then halt(21);
  assign(WorkTextFile,DataPath+'BBSINFO.OO');
@@ -321,7 +321,7 @@ begin
 end;
 { DetectDesqView - Detect desq view }
 function DetectDesqView:boolean;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.cx:=17477;
  Regs.cx:=21329;
@@ -331,7 +331,7 @@ begin
 end;
 { DetectOS2 - Detect os 2 }
 function DetectOS2:boolean;
-var Regs:registers;
+var Regs:registers;               { Regs }
 begin
  Regs.ax:=5760;
  Intr(47,Regs);
@@ -485,7 +485,7 @@ procedure VerifyMaintDate;
 var I:word;
  J:word;
  K:word;
- Idx:word;
+ Idx:word;                        { Selected entry number }
 begin
  GetDate(I,J,K,Idx);
  LoadShipData;
@@ -519,12 +519,12 @@ begin
 end;
 { VerifyDataFiles - Verify data files }
 procedure VerifyDataFiles;
-var fill0:array[1..2] of byte;
+var fill0:array[1..2] of byte;    { Preserve data segment spacing }
  I:byte;
- fill3:byte;
- fill4:array[1..214] of byte;
- fillDA:byte;
- Line:Str80;
+ fill3:byte;                      { Preserve data segment spacing }
+ fill4:array[1..214] of byte;     { Preserve data segment spacing }
+ fillDA:byte;                     { Preserve data segment spacing }
+ Line:Str80;                      { Current line of text }
 begin
  if PathMissing(DataPath+'TEST.FIL') then halt(32);
  if PathMissing(TextFilePath+'TEST.FIL') then halt(34);
@@ -571,12 +571,12 @@ begin
 end;
 { CopyBinaryFile - Copy binary file }
 procedure CopyBinaryFile(TextStr:string; NameStr:string);
-var BinFile:file;
+var BinFile:file;                 { Bin file handle }
  TmpFile:file;
  I:word;
  J:word;
- fill304:array[1..1792] of byte;
- Line:string;
+ fill304:array[1..1792] of byte;  { Preserve data segment spacing }
+ Line:string;                     { Current line of text }
 begin
  assign(BinFile,TextStr);
  reset(BinFile,1);
@@ -592,7 +592,7 @@ end;
 { CheckMapFiles - Check map files }
 procedure CheckMapFiles;
 var I:byte;
- Line:string;
+ Line:string;                     { Current line of text }
 begin
  Line:=WorldMapFile;
  I:=0;
@@ -627,10 +627,10 @@ begin
 end;
 { IsBannedName - Is banned name }
 function IsBannedName(TextStr:Str20; Num:byte):boolean;
-var fill16:array[1..44] of byte;
- fill42:byte;
- Line:Str20;
- TxtFile:text;
+var fill16:array[1..44] of byte;  { Preserve data segment spacing }
+ fill42:byte;                     { Preserve data segment spacing }
+ Line:Str20;                      { Current line of text }
+ TxtFile:text;                    { Text file handle }
  Buf:Str80;
 begin
  if Num=1 then Buf:='BADNAME.DAT'
@@ -664,7 +664,7 @@ end;
 { HandleInUse - Handle in use }
 function HandleInUse(TextStr:Str20):boolean;
 var I:integer;
- Found:boolean;
+ Found:boolean;                   { Indicates a matching entry }
 begin
  Found:=false;
  reset(f_player);
@@ -685,9 +685,9 @@ end;
 { PromptNewHandle - Prompt new handle }
 procedure PromptNewHandle(TextStr:Str20; var Found:boolean);
 var I:integer;
- Ch:char;
- Key:char;
- Finished:boolean;
+ Ch:char;                         { Input character or menu response }
+ Key:char;                        { Key }
+ Finished:boolean;                { Result from HandleInUse }
 begin
  I:=1;
  Finished:=false;
@@ -782,10 +782,10 @@ begin
 end;
 { VerifyAccessCode - Verify access code }
 function VerifyAccessCode(TextStr:Str20):boolean;
-var Found:boolean;
- fill17:byte;
- fill18:byte;
- Line:Str20;
+var Found:boolean;                { Indicates a matching entry }
+ fill17:byte;                     { Preserve data segment spacing }
+ fill18:byte;                     { Preserve data segment spacing }
+ Line:Str20;                      { Current line of text }
  I:byte;
 begin
  I:=1;
@@ -809,8 +809,8 @@ end;
 { InitGameSession - Initialize game session }
 procedure InitGameSession(var Flag:boolean);
 var I:byte;
- Amt:longint;
- Ch:char;
+ Amt:longint;                     { Amount under consideration }
+ Ch:char;                         { Input character or menu response }
 begin
  SyncSystemClock;
  LoginJulianDay:=CurJulianDay;

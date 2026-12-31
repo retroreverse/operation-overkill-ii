@@ -18,7 +18,7 @@ implementation
 uses OOLIB,OOIO,OOCOMM;
 { SetUpFieldCamp - Set up field camp }
 procedure SetUpFieldCamp;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
 begin
  if player.f117<>3 then begin
   if player.f64 then SendStr(AnsiGotoXY(1,TermCursorRow));
@@ -49,7 +49,7 @@ begin
 end;
 { PromptReturnComplex - Prompt return complex }
 procedure PromptReturnComplex;
-var Ch:char;
+var Ch:char;                      { Input character or menu response }
  I:byte;
 begin
  if player.f64 then SendStr(AnsiGotoXY(1,TermCursorRow));
@@ -91,12 +91,12 @@ end;
 { GiveItemToPlayer - Give item to player }
 procedure GiveItemToPlayer(Flag:boolean);
 var I:byte;
- Amt:longint;
+ Amt:longint;                     { Amount under consideration }
  J:byte;
- Line:Str20;
- Found:boolean;
- Ok:boolean;
- SlotList:Tarray_1_20_of_byte;
+ Line:Str20;                      { Current line of text }
+ Found:boolean;                   { Indicates a matching entry }
+ Ok:boolean;                      { Result of the current operation }
+ SlotList:Tarray_1_20_of_byte;    { Slot list }
  Buf:Str80;
 begin
  I:=0;
@@ -303,7 +303,7 @@ begin
 end;
 { AttemptAidPlayer - Attempt aid player }
 function AttemptAidPlayer(Num:byte):boolean;
-var Done:boolean;
+var Done:boolean;                 { Loop termination flag }
  I:byte;
 begin
  Done:=false;
@@ -348,7 +348,7 @@ end;
 { FindPlayerSlotByName - Find player slot by name }
 procedure FindPlayerSlotByName(TextStr:Str20);
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=0;
  Done:=false;
@@ -367,7 +367,7 @@ end;
 { FindNearbyPlayer - Find nearby player }
 procedure FindNearbyPlayer;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  I:=0;
  Done:=false;
@@ -386,7 +386,7 @@ end;
 { IsPlayer2Alive - Is player 2 alive }
 function IsPlayer2Alive:boolean;
 var I:byte;
- Done:boolean;
+ Done:boolean;                    { Loop termination flag }
 begin
  Done:=false;
  I:=0;
@@ -401,8 +401,8 @@ procedure HealPlayer2Field;
 var I:byte;
  J:byte;
  K:byte;
- Idx:byte;
- Found:boolean;
+ Idx:byte;                        { Selected entry number }
+ Found:boolean;                   { Indicates a matching entry }
 begin
  if player2.f122[1]<=0 then exit;
  if player2.f122[1]=player2.f124 then exit;

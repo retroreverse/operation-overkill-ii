@@ -21,7 +21,7 @@ implementation
 uses OOLIB,OODISP,OOIO,OOCOMM;
 { MainHallMenu - Main hall menu }
 procedure MainHallMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -54,7 +54,7 @@ begin
 end;
 { BarracksMenu - Barracks menu }
 procedure BarracksMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -91,7 +91,7 @@ begin
 end;
 { HeadquartersMenu - Headquarters menu }
 procedure HeadquartersMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -127,7 +127,7 @@ begin
 end;
 { CommPostMenu - Communications post menu }
 procedure CommPostMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -178,7 +178,7 @@ begin
 end;
 { BaseMainHallMenu - Base main hall menu }
 procedure BaseMainHallMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -213,7 +213,7 @@ begin
 end;
 { BaseBarracksMenu - Base barracks menu }
 procedure BaseBarracksMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -250,7 +250,7 @@ begin
 end;
 { BaseStorageMenu - Base storage menu }
 procedure BaseStorageMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -285,7 +285,7 @@ begin
 end;
 { BaseTechMenu - Base tech menu }
 procedure BaseTechMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -326,7 +326,7 @@ begin
 end;
 { BaseControlMenu - Base control menu }
 procedure BaseControlMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
@@ -361,7 +361,7 @@ begin
 end;
 { BaseRadioMenu - Base radio menu }
 procedure BaseRadioMenu(var Ch:char);
-var Found:boolean;
+var Found:boolean;                { Indicates a matching entry }
 begin
  TermLineFlags[5]:=0;
  AbortKeyChar:=' ';
